@@ -61,28 +61,6 @@ bash scripts/run_phase3.sh        # policy simulation, ablations, tables
 
 `scripts/run_pipeline.sh` runs phases 0–3 in sequence.
 
-### Paper models and analyses
-
-| Paper element | Command |
-|---|---|
-| Within-stratum s² estimate | `python -m src.estimate_s2` |
-| SANE ResNet, stage 1 (mean) | `python -m src.train_uq --variant anchored --lr 2e-4 --wd 0.01 --ema 0.998 --freeze-bn --warmup-frozen 1` |
-| SANE ResNet, stage 2 (variance head) | `python -m src.train_uq --variant both --init-from outputs/models/uq_anchored_lr0.0002_wd0.01_ema_fbn_asset_index.pt --freeze-mean --epochs 5` |
-| SANE-F features | `python -m src.dinov3_features --batch 32` |
-| SANE-F, two stages | `python -m src.train_uq_hybrid --variant anchored --tag flag`, then `--variant both --tag flag --freeze-mean --init-from outputs/models/hybridsane_anchored_flag_asset_index.pt --epochs 20` |
-| Change pairs and cluster-change models | `python -m src.pairing --mode delta-nn`, `python -m src.train_delta ...` |
-| District change | `python -m src.change_admin --level-preds <level preds>` |
-| Ceilings and gap decomposition | `python -m src.canonical_ceiling` |
-| Fused maps and their validation | `python -m src.eb_fusion --task level|change --level-preds <level preds>` |
-| Fay–Herriot baseline | `python -m src.fh_baseline` |
-| Noise-model validation | `python -m src.validate_noise_model --exp synthetic|aggregation|pairslope`, `python -m src.repeated_surveys` |
-| Robustness (s² band, displacement, power) | `python -m src.robustness --exp all`, `python -m src.reviewer_stats` |
-| Nigeria panel check | `python -m src.lsms_validate` |
-| SustainBench LSMS change task | `python -m src.lsms_predict && python -m src.lsms_change --r2` |
-| Water-index row | `bash scripts/run_water_2stage.sh` |
-| Supplementary numbers (one JSON per item) | `python -m src.camera_ready` (or `--items cr1 cr3 ...`) |
-| Figures and tables | `python -m src.figures`, `python -m src.figures_extra`, `python -m src.paper_tables` |
-
 Every module documents its inputs, outputs and options in its docstring
 (`python -m src.<module> --help`). All hyper-parameters, band layouts and the
 country split live in `src/config.py`.
