@@ -96,3 +96,8 @@ scripts/    shell drivers for the pipeline phases
 
 Outputs (indices, feature caches, checkpoints, predictions, metrics, figures) are
 written to `outputs/` and are not tracked.
+
+## License
+
+Code: MIT (see `LICENSE`). The data used by the pipeline keep their own terms
+(SustainBench/DHS, GADM, World Bank LSMS-ISA, DINOv3 licence) and are not covered by it.
