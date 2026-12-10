@@ -1,0 +1,14 @@
+# data and generated artifacts (see README: Data)
+data/
+outputs/
+outputs_*/
+camera_ready/
+extracted/
+*.pt
+*.pth
+*.parquet
+*.npz
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
