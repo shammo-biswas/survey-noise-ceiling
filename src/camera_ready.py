@@ -1211,11 +1211,110 @@ def cr13() -> None:
         "survey_codes_as_submitted": {"median_clusters": k_s, "detectable_SD_sampling": round(d1s / np.sqrt(k_s), 3),
                                       "detectable_SD_with_disp": round(d1d / np.sqrt(k_s), 3)},
         "gadm41_time_stable": {"median_clusters": k_g, "detectable_SD_sampling": round(d1s / np.sqrt(k_g), 3),
-                               "detectable_SD_with_disp": round(d1d / np.sqrt(k_g), 3)}}
+                               "detectable_SD_with_disp": round(d1d / np.sqrt(k_g), 3),
+                               "population": "all test-country district-years with >= 5 clusters (definition of the submitted 44)"}}
+    # the districts the district-change result rests on: the held-out GADM test pairs of cr3
+    gp = pd.read_parquet(MET / f"delta_admin_gadm_{RESNET}_test_pairs.parquet")
+    hm = 2 / (1 / gp.k1 + 1 / gp.k2)                       # Var of a difference ~ 1/k1 + 1/k2
+    uq = pd.concat([gp[["cname", "unit", "year1", "k1"]].set_axis(["c", "u", "y", "k"], axis=1),
+                    gp[["cname", "unit", "year2", "k2"]].set_axis(["c", "u", "y", "k"], axis=1)]
+                   ).drop_duplicates(["c", "u", "y"])
+    res["power_sentence"]["gadm41_change_pairs"] = {
+        "population": f"the {len(gp)} held-out district pairs behind the district-change result (cr3)",
+        "median_clusters_per_pair_both_rounds_pooled": float(np.median(np.r_[gp.k1, gp.k2])),
+        "median_clusters_unique_district_years": float(uq.k.median()),
+        "median_effective_clusters_per_pair_harmonic": round(float(hm.median()), 1),
+        "median_detectable_SD_sampling": round(float(np.median(d1s * np.sqrt((1 / gp.k1 + 1 / gp.k2) / 2))), 3),
+        "median_detectable_SD_with_disp": round(float(np.median(d1d * np.sqrt((1 / gp.k1 + 1 / gp.k2) / 2))), 3),
+        "note": ("a change is a difference of two district-years, so its noise scales with 1/k1 + 1/k2; "
+                 "the per-pair detectable SD uses both rounds' cluster counts")}
     _write("cr13_district_fusion_gadm", res)
 
 
-ITEMS = {"cr1": cr1, "cr2": cr2, "cr3": cr3, "cr4": cr4, "cr6": cr6, "cr7": cr7, "cr8": cr8, "cr9": cr9, "cr10": cr10, "cr11": cr11, "cr12": cr12, "cr13": cr13}
+# --------------------------------------------------------------------------- #
+# cr14  Gaussianity of the cluster mean (Supp. I.4) with the true Nigeria EA keys
+# --------------------------------------------------------------------------- #
+def _clt(hh, keys, col, n_list, min_N, replace, reps=20, seed=config.SEED):
+    from scipy import stats
+    rng = np.random.default_rng(seed)
+    groups = [g[col].values for _, g in hh.groupby(keys) if len(g) >= min_N]
+    rows = []
+    for n in n_list:
+        z = []
+        for v in groups:
+            N = len(v)
+            if replace:
+                s2 = v.var(ddof=0)
+                if s2 <= 0:
+                    continue
+                m = rng.choice(v, (reps, n), replace=True).mean(1)
+                z.append((m - v.mean()) / np.sqrt(s2 / n))
+            else:
+                if N <= n:
+                    continue
+                s2 = v.var(ddof=1)
+                if s2 <= 0:
+                    continue
+                m = np.array([rng.choice(v, n, replace=False).mean() for _ in range(reps)])
+                z.append((m - v.mean()) / np.sqrt(s2 * (1 / n - 1 / N)))
+        z = np.concatenate(z)
+        sw = rng.choice(z, min(len(z), 5000), replace=False)
+        rows.append({"n": n, "n_groups": len(groups), "n_draws": int(len(z)),
+                     "skew": round(float(stats.skew(z)), 3),
+                     "excess_kurtosis": round(float(stats.kurtosis(z)), 3),
+                     "shapiro_W_5000": round(float(stats.shapiro(sw).statistic), 4),
+                     "coverage_nominal90_pct": round(100 * float((np.abs(z) <= 1.645).mean()), 1)})
+    return rows
+
+
+def _icc(hh, keys, col):
+    g = hh.groupby(keys)[col]
+    k, n = g.ngroups, len(hh)
+    ni = g.size().values
+    msb = float((ni * (g.mean().values - hh[col].mean()) ** 2).sum() / (k - 1))
+    msw = float(((hh[col] - g.transform("mean")) ** 2).sum() / (n - k))
+    n0 = (n - (ni ** 2).sum() / n) / (k - 1)
+    return round((msb - msw) / (msb + (n0 - 1) * msw), 3)
+
+
+def cr14() -> None:
+    hh, meta = _ng_indices()
+    true_k, merged_k = ["wave", "state", "lga", "ea"], ["wave", "ea"]
+    sz_t = hh.groupby(true_k).size()
+    sz_m = hh.groupby(merged_k).size()
+    _write("cr14_clt_check_true_ea", {
+        "question": "Was clt_check.json (Supp. I.4) computed with the corrected Nigeria EA keys?",
+        "answer": ("No. It dates from the July LSMS run that keyed EAs by (wave, ea) only, which merges "
+                   "different EAs sharing an EA number across LGAs. Its filter 'EAs with >= 20 households' "
+                   "is only met by such merged groups: with the true key (wave, state, lga, ea) the panel "
+                   "samples about 10 households per EA per wave. Recomputed below."),
+        "household_index": "PC1 of the housing module (as in the paper), " + json.dumps(meta),
+        "households_per_EA_wave": {
+            "true_keys": {"n_EA_waves": int(len(sz_t)), "median": float(sz_t.median()), "max": int(sz_t.max()),
+                          "share_ge_20": round(float((sz_t >= 20).mean()), 3)},
+            "merged_keys_as_in_july": {"n_groups": int(len(sz_m)), "median": float(sz_m.median()),
+                                       "max": int(sz_m.max()), "share_ge_20": round(float((sz_m >= 20).mean()), 3)}},
+        "A_true_EAs_subsample_without_replacement": {
+            "method": ("per true EA (>= 8 households): draws of n households without replacement, "
+                       "z = (draw mean - EA mean) / sqrt(s2_EA (1/n - 1/N)), pooled; 20 draws per EA. "
+                       "n is limited to < 10 because EAs hold about 10 households"),
+            "results": _clt(hh, true_k, "pc1", (3, 5, 7), 8, replace=False)},
+        "B_true_EAs_resampled_with_replacement": {
+            "method": ("per true EA (>= 8 households): means of n draws WITH replacement from the EA's own "
+                       "households, z = (mean - EA mean) / sqrt(s2_EA,pop / n), pooled; 20 draws per EA. "
+                       "Tests the CLT for the real within-EA household distribution at DHS cluster sizes"),
+            "results": _clt(hh, true_k, "pc1", (5, 10, 22), 8, replace=True)},
+        "C_july_method_merged_keys_reproduction": {
+            "method": "as July: groups keyed (wave, ea), >= 20 households, without replacement",
+            "results": _clt(hh, merged_k, "pc1", (5, 10, 22), 20, replace=False),
+            "july_values": {"coverage_pct": [89.7, 89.9, 91.1], "shapiro_W": [0.9985, 0.9995, 0.9985]}},
+        "household_level_distribution": {"skew": round(float(hh.pc1.skew()), 3),
+                                         "excess_kurtosis": round(float(hh.pc1.kurt()), 3)},
+        "between_EA_ICC": {"true_keys": _icc(hh, true_k, "pc1"), "merged_keys": _icc(hh, merged_k, "pc1"),
+                           "july_value": 0.637}})
+
+
+ITEMS = {"cr1": cr1, "cr2": cr2, "cr3": cr3, "cr4": cr4, "cr6": cr6, "cr7": cr7, "cr8": cr8, "cr9": cr9, "cr10": cr10, "cr11": cr11, "cr12": cr12, "cr13": cr13, "cr14": cr14}
 
 
 def main() -> None:
