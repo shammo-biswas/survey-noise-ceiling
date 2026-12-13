@@ -256,12 +256,39 @@ def change_r2(res: dict) -> dict:
     return out
 
 
+def level_r2() -> dict:
+    """Zero-shot LEVEL r^2: DHS-trained models vs the LSMS cluster asset index
+    (2,763 cluster-years), with a cluster bootstrap over LSMS clusters."""
+    pred = pd.read_parquet(config.METRICS_DIR / "lsms_level_preds.parquet")
+    lv = load_level()
+    out = {"protocol": ("zero-shot: each DHS-trained level model predicts every LSMS cluster-year from its "
+                        "image; r^2 = squared Pearson correlation with the LSMS asset index "
+                        "(lsms_asset_indices.csv), no LSMS label used for training or calibration. "
+                        f"CI: bootstrap over LSMS clusters (B={B}).")}
+    rng = np.random.default_rng(config.SEED)
+    for src in sorted(pred.source.unique()):
+        d = lv.merge(pred[pred.source == src][["lsms_id", "y_pred"]], on="lsms_id", how="inner").reset_index(drop=True)
+        pos = d.groupby("ckey").indices
+        keys = list(pos)
+        r2 = float(np.corrcoef(d.asset_index, d.y_pred)[0, 1] ** 2)
+        bs = []
+        for _ in range(B):
+            ix = np.concatenate([pos[k] for k in rng.choice(keys, len(keys), replace=True)])
+            bs.append(np.corrcoef(d.asset_index.values[ix], d.y_pred.values[ix])[0, 1] ** 2)
+        out[src] = {"n_cluster_years": int(len(d)), "n_clusters": int(len(keys)), "r2": round(r2, 4),
+                    "r2_ci95_cluster_bootstrap": _ci(bs, nd=3),
+                    "per_country_r2": {c: round(float(np.corrcoef(g.asset_index, g.y_pred)[0, 1] ** 2), 3)
+                                       for c, g in d.groupby("country")}}
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--r2", action="store_true")
     args = ap.parse_args()
     res = labels_only()
     if args.r2:
+        res["zero_shot_level_r2"] = level_r2()
         res["bonus_change_r2"] = change_r2(res)
     path = NUM / "cr5_sustainbench_lsms_change.json"
     path.write_text(json.dumps({"generated_by": "python -m src.lsms_change" + (" --r2" if args.r2 else ""),
