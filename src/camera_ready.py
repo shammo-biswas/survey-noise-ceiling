@@ -1314,7 +1314,190 @@ def cr14() -> None:
                            "july_value": 0.637}})
 
 
-ITEMS = {"cr1": cr1, "cr2": cr2, "cr3": cr3, "cr4": cr4, "cr6": cr6, "cr7": cr7, "cr8": cr8, "cr9": cr9, "cr10": cr10, "cr11": cr11, "cr12": cr12, "cr13": cr13, "cr14": cr14}
+# --------------------------------------------------------------------------- #
+# cr15  numbers for the redrawn Fig. 3 (achieved r^2 vs reliability bound)
+# --------------------------------------------------------------------------- #
+def _boot_country(df, stat, rng, by="cname"):
+    groups = {k: g for k, g in df.groupby(by)}
+    keys = list(groups)
+    return [stat(pd.concat([groups[k] for k in rng.choice(keys, len(keys), replace=True)])) for _ in range(B)]
+
+
+def cr15() -> None:
+    from . import lsms_change as LC
+    from .eb_fusion import fuse_level, revisit_validation
+    disp = _disp()
+    res = {"conventions": ("r^2 = squared Pearson correlation; country-clustered CI = resample countries with "
+                           f"replacement, B={B}, percentile 95%; lambda = 1 - mean(var_a)/Var(y) on the same "
+                           "test set; 'with_disp' adds sigma_disp^2 (x1 levels, x2 changes)")}
+
+    # 1-2  level task, country-split test set
+    def level(f):
+        t = attach_true_var_a(pd.read_parquet(MET / f"{f}_preds.parquet"))
+        t = t[t.split == "test"].copy()
+        t["vd"] = t.urban.astype(str).str.upper().str[0].map(disp)
+        rng = np.random.default_rng(config.SEED)
+        bs = _boot_country(t, lambda g: _r2(g.y_true, g.y_pred), rng)
+        v = float(t.y_true.var(ddof=0))
+        return {"file": f"outputs/metrics/{f}_preds.parquet (split == test)", "n": int(len(t)),
+                "n_countries": int(t.cname.nunique()), "r2": round(_r2(t.y_true, t.y_pred), 5),
+                "r2_ci95_country": _ci(bs, nd=4),
+                "lambda": round(1 - float(t.var_a_true.mean()) / v, 4),
+                "lambda_with_disp": round(1 - float(t.var_a_true.mean() + t.vd.mean()) / v, 4)}
+    res["1_level_resnet_sane"] = level(RESNET)
+    res["2_level_sanef"] = level(SANEF)
+    seeds = {s: _r2(*pd.read_parquet(MET / f"{SANEF}{s}_preds.parquet").query("split == 'test'")[["y_true", "y_pred"]].values.T)
+             for s in ("", "_s1", "_s2")}
+    res["2_level_sanef"]["seeds_r2"] = {(k or "seed42 (canonical)"): round(v, 4) for k, v in seeds.items()}
+    res["2_level_sanef"]["three_seed_mean"] = round(float(np.mean(list(seeds.values()))), 4)
+    res["2_level_sanef"]["three_seed_sd"] = round(float(np.std(list(seeds.values()), ddof=1)), 4)
+
+    # 3  cluster change on the nn/time pairs (13,086 test pairs, as cr8)
+    d = pd.read_parquet(MET / "delta_both_nn_time_preds.parquet").query("split == 'test'").copy()
+    s2g, grp = _s2_groups()
+    u = d.urban.astype(str).str[0]
+    s2 = u.map(lambda x: grp.get(x, s2g)).astype(float)
+    d["va"], d["vd"] = s2 / d.n1 + s2 / d.n2, 2 * u.map(disp)
+    for f, lab in ((SANEF, "sanef"), (RESNET, "resnet")):
+        m = pd.read_parquet(MET / f"fusion_{f}_change.parquet").query("split == 'test'")
+        d[f"dm_{lab}"] = m.set_index(["DHSID_EA1", "DHSID_EA2"]).dm.reindex(
+            pd.MultiIndex.from_frame(d[["DHSID_EA1", "DHSID_EA2"]])).values
+    v = float(d.y_true.var(ddof=0))
+    lev_split = pd.read_parquet(MET / f"{SANEF}_preds.parquet").set_index("DHSID_EA").split
+    d["held"] = (d.DHSID_EA1.map(lev_split) != "train") & (d.DHSID_EA2.map(lev_split) != "train")
+
+    def chg(frame, col, what, src_file):
+        vv = float(frame.y_true.var(ddof=0))
+        rng = np.random.default_rng(config.SEED)
+        bs = _boot_country(frame, lambda g: _r2(g.y_true, g[col]), rng)
+        return {"predictor": what, "file": src_file, "n_pairs": int(frame[col].notna().sum()),
+                "n_countries": int(frame.cname.nunique()), "r2": round(_r2(frame.y_true, frame[col]), 5),
+                "r2_ci95_country": _ci(bs, nd=4), "lambda": round(1 - float(frame.va.mean()) / vv, 4),
+                "lambda_with_disp": round(1 - float(frame.va.mean() + frame.vd.mean()) / vv, 4)}
+    F_S = f"outputs/metrics/fusion_{SANEF}_change.parquet (dm, split == test)"
+    F_R = f"outputs/metrics/fusion_{RESNET}_change.parquet (dm, split == test)"
+    F_D = "outputs/metrics/delta_both_nn_time_preds.parquet (split == test)"
+    h = d[d.held]
+    tr = d[~d.held]
+    res["3_cluster_change"] = {
+        "pair_set": "nearest-neighbour/time test pairs (13,086; identical in all three files)",
+        "A_all_13086_pairs": {
+            "resnet_siamese_change_model": chg(d, "y_pred", "ResNet Siamese SANE change model (cr8, Table 2)", F_D),
+            "sanef_difference_of_levels_DO_NOT_PLOT": chg(d, "dm_sanef", "SANE-F level, round 2 minus round 1", F_S),
+            "resnet_difference_of_levels": chg(d, "dm_resnet", "ResNet SANE level, round 2 minus round 1", F_R),
+            "why_not": ("60% of these pairs lie in level-TRAINING countries, where the level models were fitted "
+                        "to the very labels being differenced; SANE-F's difference r^2 there is "
+                        f"{_r2(tr.y_true, tr.dm_sanef):.3f} vs {_r2(h.y_true, h.dm_sanef):.3f} on held-out pairs. "
+                        "No change-trained SANE-F model exists, so this protocol cannot be run cleanly for SANE-F.")},
+        "B_heldout_country_pairs": {
+            "definition": "both clusters in level val/test countries (out-of-sample for every level model)",
+            "sanef_difference_of_levels": chg(h, "dm_sanef", "SANE-F level, round 2 minus round 1", F_S),
+            "resnet_difference_of_levels": chg(h, "dm_resnet", "ResNet SANE level, round 2 minus round 1", F_R),
+            "resnet_siamese_change_model": chg(h, "y_pred", "ResNet Siamese SANE change model", F_D)}}
+    # the draft's '0.016' (October held-out ladder, nn 10 km, all years), now with a country-clustered CI
+    from .correction_checks import _csplit
+    nn = pd.read_parquet(OUT / "pairs_delta-nn.parquet")
+    nh = nn[nn.cname.map(_csplit) != "train"].reset_index(drop=True)
+    nh["y_true"] = nh.y2 - nh.y1
+    for f, lab in ((SANEF, "dm_sanef"), (RESNET, "dm_resnet")):
+        lp = pd.read_parquet(MET / f"{f}_preds.parquet").set_index("DHSID_EA").y_pred
+        nh[lab] = lp.reindex(nh.DHSID_EA2).values - lp.reindex(nh.DHSID_EA1).values
+    us = nh.urban.astype(str).str[0]
+    s2n = us.map(lambda x: grp.get(x, s2g)).astype(float)
+    nh["va"], nh["vd"] = s2n / nh.n1 + s2n / nh.n2, 2 * us.map(disp)
+    res["3_cluster_change"]["C_draft_0016_protocol"] = {
+        "definition": "held-out-country pairs, nearest neighbour within 10 km, all years (the draft's 0.016-0.029 range)",
+        "sanef_difference_of_levels": chg(nh, "dm_sanef", "SANE-F level difference", "pairs_delta-nn.parquet + level preds"),
+        "resnet_difference_of_levels": chg(nh, "dm_resnet", "ResNet SANE level difference", "pairs_delta-nn.parquet + level preds")}
+
+    # 4  LSMS change task: exact values, same draws as cr5 (lsms_change.change_r2)
+    pred = pd.read_parquet(MET / "lsms_level_preds.parquet")
+    dd0 = LC.load_change()
+    rng = np.random.default_rng(config.SEED)
+    lsms = {}
+    for src in sorted(pred.source.unique()):
+        p = pred[pred.source == src].set_index("lsms_id").y_pred
+        dd0["dp"] = p.reindex(dd0["lsms_id.y"]).values - p.reindex(dd0["lsms_id.x"]).values
+        ok = dd0.dp.notna()
+        keys = dd0[ok].ckey.unique()
+        pos = dd0[ok].reset_index(drop=True).groupby("ckey").indices
+        dd = dd0[ok].reset_index(drop=True)
+        for y in LC.LABELS:
+            r2 = float(np.corrcoef(dd[y], dd.dp)[0, 1] ** 2)
+            bs = []
+            for _ in range(LC.B):
+                ix = np.concatenate([pos[k] for k in rng.choice(keys, len(keys), replace=True)])
+                bs.append(np.corrcoef(dd[y].values[ix], dd.dp.values[ix])[0, 1] ** 2)
+            if y == "index_of_diff":
+                lsms[src] = {"n_labels": int(len(dd)), "n_clusters": int(len(keys)), "r2": float(f"{r2:.3g}"),
+                             "r2_ci95_cluster_bootstrap": [float(f"{np.percentile(bs, 2.5):.3g}"),
+                                                           float(f"{np.percentile(bs, 97.5):.3g}")]}
+    cr5 = load_json(NUM / "cr5_sustainbench_lsms_change.json")
+    res["4_lsms_change_indexOfDiff"] = {
+        "file": "outputs/metrics/lsms_level_preds.parquet + SustainBench lsms_asset_diff_indices.csv "
+                "(same draws as cr5, B=2000 over LSMS clusters)",
+        "resnet_sane": lsms[RESNET], "sanef": lsms[SANEF],
+        "lambda_change_sampling_only": cr5["index_of_diff"]["lambda_change"],
+        "lambda_change_ci95": cr5["index_of_diff"]["lambda_change_ci95"]}
+
+    # 5  displacement for the LSMS panel: are coordinates fixed across waves?
+    lv = LC.load_level()
+    nco = lv.groupby("ckey")[["lat", "lon"]].nunique().max(axis=1)
+    res["5_lsms_displacement"] = {
+        "available": False,
+        "clusters_with_one_coordinate_across_waves_pct": round(100 * float((nco == 1).mean()), 1),
+        "note": ("No displacement-adjusted lambda for the LSMS panel. The labels re-interview the same "
+                 "households, and each cluster keeps one (displaced) coordinate in every wave, so the DHS "
+                 "term 2 sigma_disp^2 (two independently displaced locations) does not apply; the residual "
+                 "effect (imagery taken at a fixed offset from the households) is not identifiable from these "
+                 "data. Label the row sampling-only.")}
+
+    # 6  s^2 = 1 fusion comparison (revisit validation, 13,378 pairs, src.eb_fusion code path)
+    pairs = pd.read_parquet(OUT / "pairs_repeated.parquet")
+    def gain(f, s2_one=False):
+        df = fuse_level(pd.read_parquet(MET / f"{f}_preds.parquet"), f, "auto")
+        if s2_one:
+            va = 1.0 / df.n_hh.clip(lower=1).values
+            df["y_fused"] = (df.tau2 / (df.tau2 + va)) * df.y_true + (1 - df.tau2 / (df.tau2 + va)) * df.y_pred
+        return round(100 * revisit_validation(df)["gain_vs_raw_fused"], 2)
+    one = "uq_both_fixed1_lr0.0002_wd0.01_ema_fbn"
+    same = [f"uq_both_lr0.0002_wd0.01_ema_fbn_s{i}" for i in (1, 2, 3, 4)]
+    g_same = [gain(f) for f in same]
+    res["6_fusion_s2_comparison"] = {
+        "s2_1_model_s2_1_in_weights": gain(one, s2_one=True),
+        "s2_1_model_estimated_s2_in_weights": gain(one),
+        "same_recipe_estimated_s2_model_4_seeds": {"gains": g_same, "mean": round(float(np.mean(g_same)), 2)},
+        "resnet_sane_flagship_two_stage": gain(RESNET),
+        "gls_source": gain("uq_both_gls_lr0.0002_wd0.01_ema_fbn"),
+        "n_pairs": int(len(pairs))}
+
+    # 7  s^2 estimate: which labels went in, and does it matter
+    from .noise_model import attach_n
+    lab = attach_n(pd.read_csv(config.LABELS_CSV).query(f"{config.TARGET}.notna()"), config.TARGET)
+    tv = lab.cname.isin(config.TRAIN_COUNTRIES + config.VAL_COUNTRIES)
+    f_all = fit_s2_within_strata(lab, config.TARGET, quiet=True)
+    f_tv = fit_s2_within_strata(lab[tv], config.TARGET, quiet=True)
+    est = load_json(OUT / "s2_estimates.json")
+    r = f_tv["s2"] / est["s2_global"]
+    lt = attach_true_var_a(pd.read_parquet(MET / f"{RESNET}_preds.parquet")).query("split == 'test'")
+    from .noise_model import gap_decomposition
+    lam_l = 1 - lt.var_a_true.mean() * r / lt.y_true.var(ddof=0)
+    lam_c = 1 - d.va.mean() * r / v
+    res["7_s2_sample"] = {
+        "labels_with_target": int(len(lab)), "train_val_labels": int(tv.sum()),
+        "fit_all_labels": {"n_clusters_in_strata": f_all["n_clusters"], "s2": round(f_all["s2"], 3),
+                           "t": round(float(f_all["t"]), 2), "groups": {k: round(x, 2) for k, x in f_all["groups"].items()}},
+        "fit_train_val_only": {"n_clusters_in_strata": f_tv["n_clusters"], "s2": round(f_tv["s2"], 3),
+                               "t": round(float(f_tv["t"]), 2), "groups": {k: round(x, 2) for k, x in f_tv["groups"].items()}},
+        "with_train_val_s2": {"lambda_level": round(float(lam_l), 4), "lambda_change_cluster": round(float(lam_c), 4),
+                              "noise_share_of_gap_pct": round(100 * gap_decomposition(
+                                  res["1_level_resnet_sane"]["r2"], float(lam_l),
+                                  _r2(d.y_true, d.y_pred), float(lam_c))["noise_share_of_gap"], 1)},
+        "training_used": "the same pooled estimate (outputs/s2_estimates.json, all labels) for every cluster"}
+    _write("cr15_fig3_numbers", res)
+
+
+ITEMS = {"cr1": cr1, "cr2": cr2, "cr3": cr3, "cr4": cr4, "cr6": cr6, "cr7": cr7, "cr8": cr8, "cr9": cr9, "cr10": cr10, "cr11": cr11, "cr12": cr12, "cr13": cr13, "cr14": cr14, "cr15": cr15}
 
 
 def main() -> None:
