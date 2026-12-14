@@ -1432,6 +1432,8 @@ def cr15() -> None:
                 lsms[src] = {"n_labels": int(len(dd)), "n_clusters": int(len(keys)), "r2": float(f"{r2:.3g}"),
                              "r2_ci95_cluster_bootstrap": [float(f"{np.percentile(bs, 2.5):.3g}"),
                                                            float(f"{np.percentile(bs, 97.5):.3g}")]}
+    if not (NUM / "cr5_sustainbench_lsms_change.json").exists():
+        raise SystemExit("cr15 needs cr5 first: python -m src.lsms_change --r2")
     cr5 = load_json(NUM / "cr5_sustainbench_lsms_change.json")
     res["4_lsms_change_indexOfDiff"] = {
         "file": "outputs/metrics/lsms_level_preds.parquet + SustainBench lsms_asset_diff_indices.csv "
