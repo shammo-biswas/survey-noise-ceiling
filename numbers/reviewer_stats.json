@@ -1,0 +1,308 @@
+{
+  "clustered_ci": {
+    "_note": "country-clustered nonparametric bootstrap, B=3000; the resampling unit is the test country",
+    "level_marginal": {
+      "SANE-F": {
+        "r2": 0.7348,
+        "n": 10543,
+        "n_countries": 12,
+        "ci95": [
+          0.5745,
+          0.8131
+        ]
+      },
+      "DINOv3+spec concat": {
+        "r2": 0.737,
+        "n": 10543,
+        "n_countries": 12,
+        "ci95": [
+          0.585,
+          0.7988
+        ]
+      },
+      "DINOv3-SAT RGB probe": {
+        "r2": 0.7145,
+        "n": 10543,
+        "n_countries": 12,
+        "ci95": [
+          0.547,
+          0.7912
+        ]
+      },
+      "Random forest": {
+        "r2": 0.697,
+        "n": 10543,
+        "n_countries": 12,
+        "ci95": [
+          0.5652,
+          0.7583
+        ]
+      },
+      "ResNet SANE": {
+        "r2": 0.6865,
+        "n": 10543,
+        "n_countries": 12,
+        "ci95": [
+          0.526,
+          0.7611
+        ]
+      },
+      "ResNet homoscedastic": {
+        "r2": 0.6676,
+        "n": 10543,
+        "n_countries": 12,
+        "ci95": [
+          0.5014,
+          0.7455
+        ]
+      }
+    },
+    "level_paired_vs_sanef": {
+      "DINOv3+spec concat": {
+        "delta_r2": -0.0022,
+        "ci95": [
+          -0.0302,
+          0.0276
+        ],
+        "p_gt_0": 0.435
+      },
+      "DINOv3-SAT RGB probe": {
+        "delta_r2": 0.0203,
+        "ci95": [
+          -0.0058,
+          0.0445
+        ],
+        "p_gt_0": 0.94
+      },
+      "Random forest": {
+        "delta_r2": 0.0378,
+        "ci95": [
+          -0.0226,
+          0.0938
+        ],
+        "p_gt_0": 0.91
+      },
+      "ResNet SANE": {
+        "delta_r2": 0.0483,
+        "ci95": [
+          -0.0047,
+          0.1048
+        ],
+        "p_gt_0": 0.963
+      },
+      "ResNet homoscedastic": {
+        "delta_r2": 0.0672,
+        "ci95": [
+          0.0113,
+          0.1169
+        ],
+        "p_gt_0": 0.988
+      }
+    },
+    "district_change": {
+      "ResNet difflevels": {
+        "r2": 0.4905,
+        "n": 316,
+        "ci95": [
+          0.1737,
+          0.7619
+        ]
+      },
+      "SANE-F difflevels": {
+        "r2": 0.3513,
+        "n": 316,
+        "ci95": [
+          0.0916,
+          0.6738
+        ]
+      }
+    },
+    "fusion_revisit": {
+      "SANE-F source": {
+        "gain_pct": 12.21,
+        "n_pairs": 13378,
+        "n_countries": 33,
+        "ci95": [
+          10.28,
+          14.25
+        ],
+        "p_gt_0": 1.0
+      },
+      "ResNet SANE source": {
+        "gain_pct": 9.9,
+        "n_pairs": 13378,
+        "n_countries": 33,
+        "ci95": [
+          7.94,
+          11.86
+        ],
+        "p_gt_0": 1.0
+      }
+    }
+  },
+  "icc_power": {
+    "_note": "k_min(rho) = z^2 U (1-rho) / (Delta^2 - z^2 U rho); null k_min means no aggregation suffices",
+    "noise_unit": 0.6299,
+    "sd_change": 0.9357,
+    "z": 2.8016,
+    "nbar": 22.0,
+    "residual_icc_district_year": 0.1167,
+    "residual_icc_note": "UPPER bound on the measurement-error ICC: the residual also carries genuine district-correlated change, which is signal, not noise",
+    "n_district_years": 490,
+    "mean_clusters": 26.5,
+    "sweep": [
+      {
+        "rho": 0.0,
+        "detectable_floor_SD": 0.0,
+        "k_min_0.2SD": 142,
+        "k_min_0.5SD": 23
+      },
+      {
+        "rho": 0.005,
+        "detectable_floor_SD": 0.168,
+        "k_min_0.2SD": 478,
+        "k_min_0.5SD": 26
+      },
+      {
+        "rho": 0.01,
+        "detectable_floor_SD": 0.238,
+        "k_min_0.2SD": null,
+        "k_min_0.5SD": 29
+      },
+      {
+        "rho": 0.02,
+        "detectable_floor_SD": 0.336,
+        "k_min_0.2SD": null,
+        "k_min_0.5SD": 41
+      },
+      {
+        "rho": 0.05,
+        "detectable_floor_SD": 0.531,
+        "k_min_0.2SD": null,
+        "k_min_0.5SD": null
+      },
+      {
+        "rho": 0.1,
+        "detectable_floor_SD": 0.751,
+        "k_min_0.2SD": null,
+        "k_min_0.5SD": null
+      },
+      {
+        "rho": 0.1167,
+        "detectable_floor_SD": 0.812,
+        "k_min_0.2SD": null,
+        "k_min_0.5SD": null
+      }
+    ]
+  },
+  "s2_sensitivity": {
+    "base": {
+      "s2": 2.2982,
+      "t": 5.09,
+      "n_strata": 2158,
+      "groups": {
+        "R": 5.557,
+        "U": 0.894
+      }
+    },
+    "min_stratum": [
+      {
+        "min_stratum": 5,
+        "s2": 2.3005,
+        "t": 5.13,
+        "n_strata": 2541,
+        "n_clusters": 85082,
+        "groups": {
+          "R": 5.62,
+          "U": 0.873
+        }
+      },
+      {
+        "min_stratum": 8,
+        "s2": 2.2982,
+        "t": 5.09,
+        "n_strata": 2158,
+        "n_clusters": 82786,
+        "groups": {
+          "R": 5.557,
+          "U": 0.894
+        }
+      },
+      {
+        "min_stratum": 12,
+        "s2": 2.2503,
+        "t": 4.95,
+        "n_strata": 1773,
+        "n_clusters": 79162,
+        "groups": {
+          "R": 5.482,
+          "U": 0.854
+        }
+      },
+      {
+        "min_stratum": 20,
+        "s2": 2.1065,
+        "t": 4.44,
+        "n_strata": 1082,
+        "n_clusters": 68582,
+        "groups": {
+          "R": 5.235,
+          "U": 0.809
+        }
+      },
+      {
+        "min_stratum": 30,
+        "s2": 1.4407,
+        "t": 2.83,
+        "n_strata": 575,
+        "n_clusters": 56406,
+        "groups": {
+          "R": 4.078,
+          "U": 0.462
+        }
+      }
+    ],
+    "shrinkage_k": [
+      {
+        "k": 0.0,
+        "s2": 2.2982,
+        "groups": {
+          "R": 5.559,
+          "U": 0.893
+        }
+      },
+      {
+        "k": 10.0,
+        "s2": 2.2982,
+        "groups": {
+          "R": 5.558,
+          "U": 0.893
+        }
+      },
+      {
+        "k": 30.0,
+        "s2": 2.2982,
+        "groups": {
+          "R": 5.557,
+          "U": 0.894
+        }
+      },
+      {
+        "k": 100.0,
+        "s2": 2.2982,
+        "groups": {
+          "R": 5.552,
+          "U": 0.897
+        }
+      },
+      {
+        "k": 300.0,
+        "s2": 2.2982,
+        "groups": {
+          "R": 5.54,
+          "U": 0.907
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr13",
+  "protocol": "Table 3 district rows re-run with GADM 4.1 admin-1 units in place of the survey's own admin-1 codes; everything else as in src.eb_fusion (test split, 50/50 within-unit split, 20 reps, >= 6 members). Country-clustered CI (B=3000) resamples countries' summed squared errors.",
+  "uq_both_2stage": {
+    "label": "ResNet SANE (flagship of the submitted Table 3)",
+    "gadm_assignment": {
+      "inside": 19947,
+      "nearest": 74,
+      "dropped_no_coords": 0
+    },
+    "survey_codes_as_submitted": {
+      "level_within_district_holdout": {
+        "n_units": 193,
+        "n_countries": 12,
+        "reps": 20,
+        "mse_raw": 0.1943,
+        "mse_fused": 0.207,
+        "gain_pct": -6.53,
+        "gain_pct_ci95_country": [
+          -33.9,
+          -0.0
+        ],
+        "fused_winrate": 0.405
+      },
+      "change_within_district_holdout": {
+        "n_units": 331,
+        "n_countries": 29,
+        "reps": 20,
+        "mse_raw": 0.2066,
+        "mse_fused": 0.1872,
+        "gain_pct": 9.39,
+        "gain_pct_ci95_country": [
+          6.7,
+          11.0
+        ],
+        "fused_winrate": 0.584
+      },
+      "clusters_per_district_year": {
+        "district_years": 195,
+        "district_years_ge5": 193,
+        "median_all": 43.0,
+        "median_ge5": 44.0,
+        "iqr_ge5": [
+          31.0,
+          67.0
+        ]
+      }
+    },
+    "gadm41_time_stable": {
+      "level_within_district_holdout": {
+        "n_units": 255,
+        "n_countries": 12,
+        "reps": 20,
+        "mse_raw": 0.1974,
+        "mse_fused": 0.2082,
+        "gain_pct": -5.48,
+        "gain_pct_ci95_country": [
+          -21.0,
+          -0.2
+        ],
+        "fused_winrate": 0.429
+      },
+      "change_within_district_holdout": {
+        "n_units": 361,
+        "n_countries": 28,
+        "reps": 20,
+        "mse_raw": 0.1388,
+        "mse_fused": 0.1252,
+        "gain_pct": 9.78,
+        "gain_pct_ci95_country": [
+          7.3,
+          12.0
+        ],
+        "fused_winrate": 0.576
+      },
+      "clusters_per_district_year": {
+        "district_years": 257,
+        "district_years_ge5": 255,
+        "median_all": 33.0,
+        "median_ge5": 33.0,
+        "iqr_ge5": [
+          24.0,
+          56.0
+        ]
+      }
+    }
+  },
+  "hybridsane_both_flag_2stage": {
+    "label": "SANE-F (DINOv3-SAT + spectral CNN)",
+    "gadm_assignment": {
+      "inside": 19947,
+      "nearest": 74,
+      "dropped_no_coords": 0
+    },
+    "survey_codes_as_submitted": {
+      "level_within_district_holdout": {
+        "n_units": 193,
+        "n_countries": 12,
+        "reps": 20,
+        "mse_raw": 0.1943,
+        "mse_fused": 0.2062,
+        "gain_pct": -6.12,
+        "gain_pct_ci95_country": [
+          -22.6,
+          -0.5
+        ],
+        "fused_winrate": 0.405
+      },
+      "change_within_district_holdout": {
+        "n_units": 331,
+        "n_countries": 29,
+        "reps": 20,
+        "mse_raw": 0.2066,
+        "mse_fused": 0.1841,
+        "gain_pct": 10.89,
+        "gain_pct_ci95_country": [
+          9.1,
+          12.1
+        ],
+        "fused_winrate": 0.595
+      },
+      "clusters_per_district_year": {
+        "district_years": 195,
+        "district_years_ge5": 193,
+        "median_all": 43.0,
+        "median_ge5": 44.0,
+        "iqr_ge5": [
+          31.0,
+          67.0
+        ]
+      }
+    },
+    "gadm41_time_stable": {
+      "level_within_district_holdout": {
+        "n_units": 255,
+        "n_countries": 12,
+        "reps": 20,
+        "mse_raw": 0.1974,
+        "mse_fused": 0.2049,
+        "gain_pct": -3.79,
+        "gain_pct_ci95_country": [
+          -16.4,
+          1.3
+        ],
+        "fused_winrate": 0.451
+      },
+      "change_within_district_holdout": {
+        "n_units": 361,
+        "n_countries": 28,
+        "reps": 20,
+        "mse_raw": 0.1388,
+        "mse_fused": 0.1234,
+        "gain_pct": 11.11,
+        "gain_pct_ci95_country": [
+          9.4,
+          12.9
+        ],
+        "fused_winrate": 0.574
+      },
+      "clusters_per_district_year": {
+        "district_years": 257,
+        "district_years_ge5": 255,
+        "median_all": 33.0,
+        "median_ge5": 33.0,
+        "iqr_ge5": [
+          24.0,
+          56.0
+        ]
+      }
+    }
+  },
+  "power_sentence": {
+    "rule": "80% power, alpha 0.05 (src.robustness.run_power): detectable SD = single-cluster value / sqrt(k)",
+    "survey_codes_as_submitted": {
+      "median_clusters": 44.0,
+      "detectable_SD_sampling": 0.206,
+      "detectable_SD_with_disp": 0.358
+    },
+    "gadm41_time_stable": {
+      "median_clusters": 33.0,
+      "detectable_SD_sampling": 0.238,
+      "detectable_SD_with_disp": 0.414,
+      "population": "all test-country district-years with >= 5 clusters (definition of the submitted 44)"
+    },
+    "gadm41_change_pairs": {
+      "population": "the 414 held-out district pairs behind the district-change result (cr3)",
+      "median_clusters_per_pair_both_rounds_pooled": 21.0,
+      "median_clusters_unique_district_years": 25.0,
+      "median_effective_clusters_per_pair_harmonic": 20.0,
+      "median_detectable_SD_sampling": 0.306,
+      "median_detectable_SD_with_disp": 0.531,
+      "note": "a change is a difference of two district-years, so its noise scales with 1/k1 + 1/k2; the per-pair detectable SD uses both rounds' cluster counts"
+    }
+  }
+}

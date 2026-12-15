@@ -1,0 +1,137 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr14",
+  "question": "Was clt_check.json (Supp. I.4) computed with the corrected Nigeria EA keys?",
+  "answer": "No. It dates from the July LSMS run that keyed EAs by (wave, ea) only, which merges different EAs sharing an EA number across LGAs. Its filter 'EAs with >= 20 households' is only met by such merged groups: with the true key (wave, state, lga, ea) the panel samples about 10 households per EA per wave. Recomputed below.",
+  "household_index": "PC1 of the housing module (as in the paper), {\"n_features\": 20, \"n_dummies\": 111, \"pc1_explained_pct\": 8.8}",
+  "households_per_EA_wave": {
+    "true_keys": {
+      "n_EA_waves": 1095,
+      "median": 10.0,
+      "max": 10,
+      "share_ge_20": 0.0
+    },
+    "merged_keys_as_in_july": {
+      "n_groups": 821,
+      "median": 10.0,
+      "max": 162,
+      "share_ge_20": 0.11
+    }
+  },
+  "A_true_EAs_subsample_without_replacement": {
+    "method": "per true EA (>= 8 households): draws of n households without replacement, z = (draw mean - EA mean) / sqrt(s2_EA (1/n - 1/N)), pooled; 20 draws per EA. n is limited to < 10 because EAs hold about 10 households",
+    "results": [
+      {
+        "n": 3,
+        "n_groups": 951,
+        "n_draws": 19020,
+        "skew": -0.014,
+        "excess_kurtosis": -0.596,
+        "shapiro_W_5000": 0.9948,
+        "coverage_nominal90_pct": 90.1
+      },
+      {
+        "n": 5,
+        "n_groups": 951,
+        "n_draws": 19020,
+        "skew": -0.013,
+        "excess_kurtosis": -0.637,
+        "shapiro_W_5000": 0.9928,
+        "coverage_nominal90_pct": 90.2
+      },
+      {
+        "n": 7,
+        "n_groups": 951,
+        "n_draws": 19020,
+        "skew": -0.004,
+        "excess_kurtosis": -0.559,
+        "shapiro_W_5000": 0.9958,
+        "coverage_nominal90_pct": 90.3
+      }
+    ]
+  },
+  "B_true_EAs_resampled_with_replacement": {
+    "method": "per true EA (>= 8 households): means of n draws WITH replacement from the EA's own households, z = (mean - EA mean) / sqrt(s2_EA,pop / n), pooled; 20 draws per EA. Tests the CLT for the real within-EA household distribution at DHS cluster sizes",
+    "results": [
+      {
+        "n": 5,
+        "n_groups": 951,
+        "n_draws": 19020,
+        "skew": 0.006,
+        "excess_kurtosis": -0.106,
+        "shapiro_W_5000": 0.999,
+        "coverage_nominal90_pct": 90.8
+      },
+      {
+        "n": 10,
+        "n_groups": 951,
+        "n_draws": 19020,
+        "skew": -0.021,
+        "excess_kurtosis": -0.033,
+        "shapiro_W_5000": 0.9995,
+        "coverage_nominal90_pct": 90.2
+      },
+      {
+        "n": 22,
+        "n_groups": 951,
+        "n_draws": 19020,
+        "skew": -0.015,
+        "excess_kurtosis": -0.035,
+        "shapiro_W_5000": 0.9998,
+        "coverage_nominal90_pct": 90.1
+      }
+    ]
+  },
+  "C_july_method_merged_keys_reproduction": {
+    "method": "as July: groups keyed (wave, ea), >= 20 households, without replacement",
+    "results": [
+      {
+        "n": 5,
+        "n_groups": 90,
+        "n_draws": 1800,
+        "skew": 0.001,
+        "excess_kurtosis": -0.19,
+        "shapiro_W_5000": 0.9988,
+        "coverage_nominal90_pct": 89.9
+      },
+      {
+        "n": 10,
+        "n_groups": 90,
+        "n_draws": 1800,
+        "skew": 0.006,
+        "excess_kurtosis": -0.259,
+        "shapiro_W_5000": 0.9988,
+        "coverage_nominal90_pct": 89.8
+      },
+      {
+        "n": 22,
+        "n_groups": 90,
+        "n_draws": 500,
+        "skew": 0.117,
+        "excess_kurtosis": -0.287,
+        "shapiro_W_5000": 0.9966,
+        "coverage_nominal90_pct": 89.4
+      }
+    ],
+    "july_values": {
+      "coverage_pct": [
+        89.7,
+        89.9,
+        91.1
+      ],
+      "shapiro_W": [
+        0.9985,
+        0.9995,
+        0.9985
+      ]
+    }
+  },
+  "household_level_distribution": {
+    "skew": -0.255,
+    "excess_kurtosis": -1.133
+  },
+  "between_EA_ICC": {
+    "true_keys": 0.818,
+    "merged_keys": 0.637,
+    "july_value": 0.637
+  }
+}

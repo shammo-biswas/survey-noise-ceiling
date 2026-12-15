@@ -1,0 +1,14 @@
+{
+  "median_clusters_per_district_year": 44,
+  "district_detectable_SD_sampling": 0.206,
+  "district_detectable_SD_with_disp": 0.358,
+  "clusters_per_country_round_median": 395.5,
+  "clusters_per_country_round_mean": 712.6,
+  "country_round_detectable_SD_sampling": 0.069,
+  "country_round_detectable_SD_with_disp": 0.119,
+  "single_cluster_detectable_SD_sampling": 1.369,
+  "single_cluster_detectable_SD_with_disp": 2.376,
+  "sd_change_reference": 0.936,
+  "nbar": 22.0,
+  "z_sum": 2.802
+}

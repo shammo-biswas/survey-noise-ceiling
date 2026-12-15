@@ -1,0 +1,35 @@
+{
+  "test": "Gaussianity of the within-cluster sampling distribution of the mean",
+  "data": "LSMS-ISA Nigeria GHS-Panel housing index, EAs with >=20 households",
+  "method": "per-EA standardised deviations (subsample mean - full EA mean)/sqrt(s^2(1/n-1/N)), pooled",
+  "results": [
+    {
+      "n": 5,
+      "skew": -0.06,
+      "excess_kurtosis": -0.296,
+      "shapiro_W": 0.9985,
+      "coverage_nominal90_pct": 89.7
+    },
+    {
+      "n": 10,
+      "skew": -0.013,
+      "excess_kurtosis": -0.073,
+      "shapiro_W": 0.9995,
+      "coverage_nominal90_pct": 89.9
+    },
+    {
+      "n": 22,
+      "skew": 0.012,
+      "excess_kurtosis": -0.172,
+      "shapiro_W": 0.9985,
+      "coverage_nominal90_pct": 91.1
+    }
+  ],
+  "household_level_distribution": {
+    "skew": -0.255,
+    "excess_kurtosis": -1.133
+  },
+  "between_cluster_ICC": 0.637,
+  "ICC_note": "between-cluster share = sigma_b^2 (the SIGNAL the model predicts); NOT a design effect on Var(ybar_c|mu_c), which is s_c^2/n by construction because we condition on the cluster",
+  "conclusion": "At DHS-realistic cluster sizes the sampling distribution of the cluster mean is essentially Gaussian (W>=0.998) and nominal 90% Gaussian intervals deliver 89.7-91.1% empirical coverage."
+}

@@ -1,0 +1,509 @@
+{
+  "generated_by": "python -m src.lsms_change --r2",
+  "dataset": "SustainBench Task 1B (change in poverty over time), LSMS-ISA panels: Ethiopia 2011-15, Malawi 2010-16, Nigeria 2010-15, Tanzania 2008-12, Uganda 2005-09-13; file lsms_asset_diff_indices.csv from the benchmark's Google Drive release",
+  "counts": {
+    "change_labels": 1665,
+    "clusters": 1287,
+    "households": 7984,
+    "countries": 5,
+    "n_range": [
+      3,
+      16
+    ],
+    "median_n": 6.0
+  },
+  "strata": "country x survey pair x GADM 4.1 admin-1 (>= 8 labels), the LSMS analogue of the DHS strata",
+  "estimator": "identical to the paper: within-stratum slope of the squared deviation on 1/n_c. lambda_Delta = 1 - mean(s2/n_c) / Var(change label) over all 1,665 labels. Same households in both rounds => no spatial mismatch; the sampling term already contains the cross-wave covariance.",
+  "index_of_diff": {
+    "label": "indexOfDiff (the benchmark's prediction target)",
+    "s2_hat": 1.5787,
+    "s2_se": 0.2761,
+    "s2_t": 5.72,
+    "s2_ci95_cluster_bootstrap": [
+      0.754,
+      2.0283
+    ],
+    "sigma_b2_real_between_cluster_within_stratum": -0.02,
+    "estimation_sample": {
+      "pairs": 994,
+      "strata": 66,
+      "min_stratum": 8
+    },
+    "var_change_label": 0.5447,
+    "mean_sampling_variance": 0.2902,
+    "lambda_change": 0.467,
+    "lambda_change_ci95": [
+      0.32,
+      0.747
+    ],
+    "sampling_share_pct": 53.3,
+    "sampling_share_ci95": [
+      25.3,
+      68.0
+    ],
+    "real_change_share_pct": 46.7,
+    "spatial_mismatch": 0.0,
+    "with_country_specific_s2": {
+      "s2_by_country_used": {
+        "et": 0.911,
+        "mw": 1.363,
+        "ng": 2.469,
+        "tz": 1.065,
+        "ug": 1.574
+      },
+      "lambda_change": 0.474,
+      "sampling_share_pct": 52.6
+    },
+    "sensitivity": {
+      "min_stratum_5": {
+        "s2": 1.331,
+        "t": 6.2,
+        "lambda": 0.551
+      },
+      "min_stratum_8": {
+        "s2": 1.579,
+        "t": 5.72,
+        "lambda": 0.467
+      },
+      "min_stratum_12": {
+        "s2": 1.511,
+        "t": 4.54,
+        "lambda": 0.49
+      },
+      "strata_without_admin1": {
+        "s2": 1.531,
+        "t": 7.41,
+        "lambda": 0.483
+      }
+    },
+    "per_country": {
+      "et": {
+        "pairs": 235,
+        "median_n": 4.0,
+        "var_change": 0.3252,
+        "lambda_with_pooled_s2": -0.121,
+        "sampling_share_pct_with_pooled_s2": 112.1,
+        "own_s2": 0.911,
+        "own_s2_t": 1.6,
+        "lambda_with_own_s2": 0.353
+      },
+      "mw": {
+        "pairs": 101,
+        "median_n": 12.0,
+        "var_change": 0.1219,
+        "lambda_with_pooled_s2": -0.377,
+        "sampling_share_pct_with_pooled_s2": 137.7,
+        "own_s2": 1.363,
+        "own_s2_t": 2.43,
+        "lambda_with_own_s2": -0.189
+      },
+      "ng": {
+        "pairs": 462,
+        "median_n": 7.0,
+        "var_change": 0.3897,
+        "lambda_with_pooled_s2": 0.333,
+        "sampling_share_pct_with_pooled_s2": 66.7,
+        "own_s2": 2.469,
+        "own_s2_t": 4.88,
+        "lambda_with_own_s2": -0.044
+      },
+      "tz": {
+        "pairs": 300,
+        "median_n": 5.0,
+        "var_change": 0.3111,
+        "lambda_with_pooled_s2": -0.154,
+        "sampling_share_pct_with_pooled_s2": 115.4,
+        "own_s2": 1.065,
+        "own_s2_t": 2.4,
+        "lambda_with_own_s2": 0.221
+      },
+      "ug": {
+        "pairs": 567,
+        "median_n": 7.0,
+        "var_change": 0.4564,
+        "lambda_with_pooled_s2": 0.41,
+        "sampling_share_pct_with_pooled_s2": 59.0,
+        "own_s2": 1.574,
+        "own_s2_t": 2.05,
+        "lambda_with_own_s2": 0.412
+      }
+    },
+    "identification": {
+      "corr_n_demeaned_label_within_strata": -0.009,
+      "corr_n_squared_deviation_within_strata": -0.175,
+      "within_stratum_share_of_var_1_over_n": 0.644,
+      "identifying_weight_by_country": {
+        "et": 0.302,
+        "mw": 0.041,
+        "ng": 0.364,
+        "tz": 0.221,
+        "ug": 0.072
+      }
+    },
+    "B": 2000
+  },
+  "diff_of_index": {
+    "label": "diffOfIndex (secondary label)",
+    "s2_hat": 1.358,
+    "s2_se": 0.3672,
+    "s2_t": 3.7,
+    "s2_ci95_cluster_bootstrap": [
+      0.5196,
+      2.4337
+    ],
+    "sigma_b2_real_between_cluster_within_stratum": -0.0168,
+    "estimation_sample": {
+      "pairs": 994,
+      "strata": 66,
+      "min_stratum": 8
+    },
+    "var_change_label": 0.2513,
+    "mean_sampling_variance": 0.2496,
+    "lambda_change": 0.007,
+    "lambda_change_ci95": [
+      -0.64,
+      0.596
+    ],
+    "sampling_share_pct": 99.3,
+    "sampling_share_ci95": [
+      40.4,
+      164.0
+    ],
+    "real_change_share_pct": 0.7,
+    "spatial_mismatch": 0.0,
+    "with_country_specific_s2": {
+      "s2_by_country_used": {
+        "et": 3.259,
+        "mw": 0.371,
+        "ng": 0.764,
+        "tz": 0.04,
+        "ug": 0.985
+      },
+      "lambda_change": 0.195,
+      "sampling_share_pct": 80.5
+    },
+    "sensitivity": {
+      "min_stratum_5": {
+        "s2": 1.134,
+        "t": 4.1,
+        "lambda": 0.17
+      },
+      "min_stratum_8": {
+        "s2": 1.358,
+        "t": 3.7,
+        "lambda": 0.007
+      },
+      "min_stratum_12": {
+        "s2": 1.591,
+        "t": 3.31,
+        "lambda": -0.163
+      },
+      "strata_without_admin1": {
+        "s2": 1.267,
+        "t": 5.49,
+        "lambda": 0.073
+      }
+    },
+    "per_country": {
+      "et": {
+        "pairs": 235,
+        "median_n": 4.0,
+        "var_change": 0.3331,
+        "lambda_with_pooled_s2": 0.059,
+        "sampling_share_pct_with_pooled_s2": 94.1,
+        "own_s2": 3.259,
+        "own_s2_t": 2.66,
+        "lambda_with_own_s2": -1.258
+      },
+      "mw": {
+        "pairs": 101,
+        "median_n": 12.0,
+        "var_change": 0.1019,
+        "lambda_with_pooled_s2": -0.416,
+        "sampling_share_pct_with_pooled_s2": 141.6,
+        "own_s2": 0.371,
+        "own_s2_t": 0.93,
+        "lambda_with_own_s2": 0.613
+      },
+      "ng": {
+        "pairs": 462,
+        "median_n": 7.0,
+        "var_change": 0.3172,
+        "lambda_with_pooled_s2": 0.295,
+        "sampling_share_pct_with_pooled_s2": 70.5,
+        "own_s2": 0.764,
+        "own_s2_t": 1.95,
+        "lambda_with_own_s2": 0.603
+      },
+      "tz": {
+        "pairs": 300,
+        "median_n": 5.0,
+        "var_change": 0.1837,
+        "lambda_with_pooled_s2": -0.681,
+        "sampling_share_pct_with_pooled_s2": 168.1,
+        "own_s2": 0.04,
+        "own_s2_t": 0.17,
+        "lambda_with_own_s2": 0.95
+      },
+      "ug": {
+        "pairs": 567,
+        "median_n": 7.0,
+        "var_change": 0.1978,
+        "lambda_with_pooled_s2": -0.171,
+        "sampling_share_pct_with_pooled_s2": 117.1,
+        "own_s2": 0.985,
+        "own_s2_t": 1.2,
+        "lambda_with_own_s2": 0.151
+      }
+    },
+    "identification": {
+      "corr_n_demeaned_label_within_strata": 0.014,
+      "corr_n_squared_deviation_within_strata": -0.112,
+      "within_stratum_share_of_var_1_over_n": 0.644,
+      "identifying_weight_by_country": {
+        "et": 0.302,
+        "mw": 0.041,
+        "ng": 0.364,
+        "tz": 0.221,
+        "ug": 0.072
+      }
+    },
+    "B": 2000
+  },
+  "level_for_reference": {
+    "label": "round-level asset index of the same panel households (lsms_asset_indices.csv)",
+    "s2_hat": 2.2469,
+    "s2_se": 0.547,
+    "s2_t": 4.11,
+    "s2_ci95_cluster_bootstrap": [
+      0.5536,
+      3.7647
+    ],
+    "sigma_b2_real_between_cluster_within_stratum": 0.4882,
+    "estimation_sample": {
+      "pairs": 1892,
+      "strata": 123,
+      "min_stratum": 8
+    },
+    "var_change_label": 2.2319,
+    "mean_sampling_variance": 0.4191,
+    "lambda_change": 0.812,
+    "lambda_change_ci95": [
+      0.687,
+      0.953
+    ],
+    "sampling_share_pct": 18.8,
+    "sampling_share_ci95": [
+      4.7,
+      31.3
+    ],
+    "real_change_share_pct": 81.2,
+    "spatial_mismatch": 0.0,
+    "with_country_specific_s2": {
+      "s2_by_country_used": {
+        "et": 3.702,
+        "mw": 2.247,
+        "ng": 1.841,
+        "tz": 0.025,
+        "ug": 13.196
+      },
+      "lambda_change": 0.674,
+      "sampling_share_pct": 32.6
+    },
+    "sensitivity": {
+      "min_stratum_5": {
+        "s2": 1.999,
+        "t": 4.23,
+        "lambda": 0.833
+      },
+      "min_stratum_8": {
+        "s2": 2.247,
+        "t": 4.11,
+        "lambda": 0.812
+      },
+      "min_stratum_12": {
+        "s2": 2.408,
+        "t": 3.87,
+        "lambda": 0.799
+      },
+      "strata_without_admin1": {
+        "s2": 4.384,
+        "t": 8.14,
+        "lambda": 0.634
+      }
+    },
+    "per_country": {
+      "et": {
+        "pairs": 470,
+        "median_n": 4.0,
+        "var_change": 0.6544,
+        "lambda_with_pooled_s2": 0.207,
+        "sampling_share_pct_with_pooled_s2": 79.3,
+        "own_s2": 3.702,
+        "own_s2_t": 4.36,
+        "lambda_with_own_s2": -0.306
+      },
+      "mw": {
+        "pairs": 202,
+        "median_n": 12.0,
+        "var_change": 1.1137,
+        "lambda_with_pooled_s2": 0.786,
+        "sampling_share_pct_with_pooled_s2": 21.4,
+        "own_s2": -2.612,
+        "own_s2_t": -0.93,
+        "lambda_with_own_s2": 0.786
+      },
+      "ng": {
+        "pairs": 924,
+        "median_n": 7.0,
+        "var_change": 1.6201,
+        "lambda_with_pooled_s2": 0.771,
+        "sampling_share_pct_with_pooled_s2": 22.9,
+        "own_s2": 1.841,
+        "own_s2_t": 1.86,
+        "lambda_with_own_s2": 0.813
+      },
+      "tz": {
+        "pairs": 600,
+        "median_n": 5.0,
+        "var_change": 1.8352,
+        "lambda_with_pooled_s2": 0.722,
+        "sampling_share_pct_with_pooled_s2": 27.8,
+        "own_s2": 0.025,
+        "own_s2_t": 0.02,
+        "lambda_with_own_s2": 0.997
+      },
+      "ug": {
+        "pairs": 567,
+        "median_n": 7.0,
+        "var_change": 1.0542,
+        "lambda_with_pooled_s2": 0.636,
+        "sampling_share_pct_with_pooled_s2": 36.4,
+        "own_s2": 13.196,
+        "own_s2_t": 8.36,
+        "lambda_with_own_s2": -1.135
+      }
+    },
+    "identification": {
+      "corr_n_demeaned_label_within_strata": 0.069,
+      "corr_n_squared_deviation_within_strata": -0.072,
+      "within_stratum_share_of_var_1_over_n": 0.656,
+      "identifying_weight_by_country": {
+        "et": 0.313,
+        "mw": 0.042,
+        "ng": 0.378,
+        "tz": 0.229,
+        "ug": 0.038
+      }
+    },
+    "B": 2000
+  },
+  "zero_shot_level_r2": {
+    "protocol": "zero-shot: each DHS-trained level model predicts every LSMS cluster-year from its image; r^2 = squared Pearson correlation with the LSMS asset index (lsms_asset_indices.csv), no LSMS label used for training or calibration. CI: bootstrap over LSMS clusters (B=2000).",
+    "hybridsane_both_flag_2stage": {
+      "n_cluster_years": 2763,
+      "n_clusters": 1287,
+      "r2": 0.5536,
+      "r2_ci95_cluster_bootstrap": [
+        0.52,
+        0.587
+      ],
+      "per_country_r2": {
+        "et": 0.083,
+        "mw": 0.598,
+        "ng": 0.459,
+        "tz": 0.599,
+        "ug": 0.496
+      }
+    },
+    "uq_both_2stage": {
+      "n_cluster_years": 2763,
+      "n_clusters": 1287,
+      "r2": 0.4752,
+      "r2_ci95_cluster_bootstrap": [
+        0.441,
+        0.511
+      ],
+      "per_country_r2": {
+        "et": 0.166,
+        "mw": 0.652,
+        "ng": 0.418,
+        "tz": 0.64,
+        "ug": 0.524
+      }
+    }
+  },
+  "bonus_change_r2": {
+    "protocol": "zero-shot: level models trained on DHS (SustainBench split) predict each LSMS cluster-year from its image; predicted change = difference of the two predicted levels. No LSMS label is used for training or calibration; r^2 = squared Pearson correlation over all 1,665 labels.",
+    "hybridsane_both_flag_2stage": {
+      "n_labels_with_both_images": 1665,
+      "index_of_diff": {
+        "r2": 0.0013,
+        "r2_ci95_cluster_bootstrap": [
+          0.0,
+          0.0076
+        ],
+        "lambda_change": 0.467,
+        "r2_corrected": 0.0027,
+        "per_country_r2": {
+          "et": 0.0021,
+          "mw": 0.0009,
+          "ng": 0.0038,
+          "tz": 0.0037,
+          "ug": 0.0188
+        }
+      },
+      "diff_of_index": {
+        "r2": 0.0002,
+        "r2_ci95_cluster_bootstrap": [
+          0.0,
+          0.0039
+        ],
+        "lambda_change": 0.007,
+        "r2_corrected": 0.0228,
+        "per_country_r2": {
+          "et": 0.0008,
+          "mw": 0.0026,
+          "ng": 0.0156,
+          "tz": 0.0,
+          "ug": 0.0065
+        }
+      }
+    },
+    "uq_both_2stage": {
+      "n_labels_with_both_images": 1665,
+      "index_of_diff": {
+        "r2": 0.0,
+        "r2_ci95_cluster_bootstrap": [
+          0.0,
+          0.0033
+        ],
+        "lambda_change": 0.467,
+        "r2_corrected": 0.0,
+        "per_country_r2": {
+          "et": 0.0001,
+          "mw": 0.0013,
+          "ng": 0.0028,
+          "tz": 0.0,
+          "ug": 0.0053
+        }
+      },
+      "diff_of_index": {
+        "r2": 0.0002,
+        "r2_ci95_cluster_bootstrap": [
+          0.0,
+          0.0048
+        ],
+        "lambda_change": 0.007,
+        "r2_corrected": 0.0257,
+        "per_country_r2": {
+          "et": 0.0006,
+          "mw": 0.0008,
+          "ng": 0.0007,
+          "tz": 0.0062,
+          "ug": 0.0048
+        }
+      }
+    }
+  }
+}

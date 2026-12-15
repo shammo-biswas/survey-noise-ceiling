@@ -1,0 +1,4 @@
+radius,n_pairs,slope_naive,slope_controlled
+<=2km,9017,-0.813,0.181
+<=5km,13378,-1.043,0.096
+<=10km,13378,-1.043,0.096

@@ -1,0 +1,62 @@
+[
+  {
+    "budget_frac": 0.2,
+    "strategy": "point",
+    "missed_poor_frac": 0.4774774774774775,
+    "model": "ours_2stage"
+  },
+  {
+    "budget_frac": 0.2,
+    "strategy": "lcb",
+    "missed_poor_frac": 0.4703651019440493,
+    "model": "ours_2stage"
+  },
+  {
+    "budget_frac": 0.2,
+    "strategy": "ucb",
+    "missed_poor_frac": 0.48079658605974396,
+    "model": "ours_2stage"
+  },
+  {
+    "budget_frac": 0.2,
+    "strategy": "oracle",
+    "missed_poor_frac": 0.0,
+    "model": "ours_2stage"
+  },
+  {
+    "budget_frac": 0.2,
+    "strategy": "random",
+    "missed_poor_frac": 0.813655761024182,
+    "model": "ours_2stage"
+  },
+  {
+    "budget_frac": 0.2,
+    "strategy": "point",
+    "missed_poor_frac": 0.4902797534376482,
+    "model": "homoscedastic"
+  },
+  {
+    "budget_frac": 0.2,
+    "strategy": "lcb",
+    "missed_poor_frac": 0.4902797534376482,
+    "model": "homoscedastic"
+  },
+  {
+    "budget_frac": 0.2,
+    "strategy": "ucb",
+    "missed_poor_frac": 0.4902797534376482,
+    "model": "homoscedastic"
+  },
+  {
+    "budget_frac": 0.2,
+    "strategy": "oracle",
+    "missed_poor_frac": 0.0,
+    "model": "homoscedastic"
+  },
+  {
+    "budget_frac": 0.2,
+    "strategy": "random",
+    "missed_poor_frac": 0.813655761024182,
+    "model": "homoscedastic"
+  }
+]

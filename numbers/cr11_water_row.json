@@ -1,0 +1,84 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr11",
+  "s2_water": {
+    "s2": 0.88,
+    "t": 2.67,
+    "ci95": [
+      0.06,
+      1.82
+    ],
+    "groups": {
+      "R": 3.37,
+      "U": 0.22
+    },
+    "lambda_level_ci95": [
+      0.933,
+      0.998
+    ]
+  },
+  "recipe": "stage 1 anchored (lr 2e-4, wd 0.01, EMA 0.998, frozen BN, 1 warm-up epoch; early-stopped on val r2); stage 2 both, variance head only (--freeze-mean, 5 epochs); scripts/run_water_2stage.sh; single seed (42)",
+  "models": {
+    "sane_2stage_water_s2": {
+      "run": "uq_both_water_index_2stage",
+      "val": {
+        "r2": 0.3314,
+        "nll": 1.3392,
+        "ece": 0.029,
+        "cov90": 0.8642
+      },
+      "test": {
+        "r2": 0.4931,
+        "nll": 1.3904,
+        "ece": 0.0538,
+        "cov90": 0.8286
+      }
+    },
+    "submitted_both_fallback_s2": {
+      "run": "uq_both_water_index_lr0.0002_wd0.01_ema_fbn",
+      "val": {
+        "r2": 0.3431,
+        "nll": 1.294,
+        "ece": 0.0327,
+        "cov90": 0.8787
+      },
+      "test": {
+        "r2": 0.5074,
+        "nll": 1.3371,
+        "ece": 0.0631,
+        "cov90": 0.8601
+      }
+    },
+    "homoscedastic": {
+      "run": "uq_homo_water_index_lr0.0002_wd0.01_ema_fbn",
+      "val": {
+        "r2": 0.348,
+        "nll": 1.4124,
+        "ece": 0.0494,
+        "cov90": 0.8887
+      },
+      "test": {
+        "r2": 0.4742,
+        "nll": 1.4245,
+        "ece": 0.0445,
+        "cov90": 0.8769
+      }
+    }
+  },
+  "sane_minus_homo_test_country_bootstrap": {
+    "B": 3000,
+    "n_countries": 12,
+    "nll_diff": -0.0341,
+    "nll_diff_ci95": [
+      -0.2131,
+      0.1296
+    ],
+    "P_nll_better": 0.611,
+    "r2_diff": 0.0187,
+    "r2_diff_point": 0.0189,
+    "r2_diff_ci95": [
+      -0.0192,
+      0.0615
+    ],
+    "P_r2_better": 0.815
+  }
+}

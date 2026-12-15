@@ -1,0 +1,43 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr9",
+  "split_conformal": {
+    "what_was_wrong": "uq_metrics scored conformal intervals as mu +/- 1.645*q*sigma; the split-conformal interval is mu +/- q*sigma (q = finite-sample 90% quantile of |y - mu|/sigma on val)",
+    "corrected_test": {
+      "uq_homo_lr0.0002_wd0.01_ema_fbn": {
+        "q": 1.628,
+        "test_cov": 0.897,
+        "test_width": 4.32
+      },
+      "uq_both_2stage": {
+        "q": 1.951,
+        "test_cov": 0.898,
+        "test_width": 3.86
+      },
+      "featsane_both_dino": {
+        "q": 1.879,
+        "test_cov": 0.935,
+        "test_width": 3.92
+      },
+      "hybridsane_both_flag_2stage": {
+        "q": 2.127,
+        "test_cov": 0.9,
+        "test_width": 3.73
+      }
+    },
+    "replaces": "'over-covers under country shift (0.995)', Supp. F.7, Table 25"
+  },
+  "fusion_s2_equal_1": {
+    "gain_pct_with_s2_1_in_weights": 3.7,
+    "gain_pct_as_printed_estimated_s2_in_weights": 8.5,
+    "note": "the printed +8.5% kept the estimated s^2 in the fusion weights"
+  },
+  "supp_E4_components": {
+    "pairs": "delta_both_nn_time test (13,086; the pair set behind Table 2)",
+    "var_dy": 0.9467,
+    "sampling": 0.3052,
+    "displacement_2x": 0.3923,
+    "two_omega2": 0.484,
+    "sum": 1.181,
+    "replaces": "displacement 0.353 -> 0.392; sum 1.14 -> 1.18 (Supp. E.4, Sec. 4.3)"
+  }
+}

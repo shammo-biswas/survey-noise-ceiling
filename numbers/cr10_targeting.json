@@ -1,0 +1,948 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr10",
+  "sanef_vs_other_models_at_20pct_country_bootstrap_B3000": {
+    "SANE-F_point_minus_homoscedastic_point_pp": {
+      "estimate": -5.55,
+      "ci95": [
+        -13.8,
+        1.21
+      ],
+      "P_sanef_better": 0.934
+    },
+    "SANE-F_point_minus_ResNet SANE_point_pp": {
+      "estimate": -4.27,
+      "ci95": [
+        -12.68,
+        2.07
+      ],
+      "P_sanef_better": 0.872
+    }
+  },
+  "lcb_minus_point_country_bootstrap_B1000": {
+    "ResNet SANE": {
+      "0.05": {
+        "lcb_minus_point_pp_ci95": [
+          -1.03,
+          4.46
+        ],
+        "P_lcb_better": 0.241
+      },
+      "0.10": {
+        "lcb_minus_point_pp_ci95": [
+          -2.1,
+          5.32
+        ],
+        "P_lcb_better": 0.335
+      },
+      "0.15": {
+        "lcb_minus_point_pp_ci95": [
+          -2.46,
+          5.24
+        ],
+        "P_lcb_better": 0.326
+      },
+      "0.20": {
+        "lcb_minus_point_pp_ci95": [
+          -2.78,
+          6.0
+        ],
+        "P_lcb_better": 0.313
+      },
+      "0.25": {
+        "lcb_minus_point_pp_ci95": [
+          -3.24,
+          5.94
+        ],
+        "P_lcb_better": 0.304
+      },
+      "0.30": {
+        "lcb_minus_point_pp_ci95": [
+          -3.07,
+          5.54
+        ],
+        "P_lcb_better": 0.328
+      },
+      "0.35": {
+        "lcb_minus_point_pp_ci95": [
+          -2.78,
+          4.24
+        ],
+        "P_lcb_better": 0.36
+      },
+      "0.40": {
+        "lcb_minus_point_pp_ci95": [
+          -2.37,
+          3.14
+        ],
+        "P_lcb_better": 0.425
+      }
+    },
+    "SANE-F": {
+      "0.05": {
+        "lcb_minus_point_pp_ci95": [
+          -1.63,
+          0.88
+        ],
+        "P_lcb_better": 0.666
+      },
+      "0.10": {
+        "lcb_minus_point_pp_ci95": [
+          -2.5,
+          1.49
+        ],
+        "P_lcb_better": 0.689
+      },
+      "0.15": {
+        "lcb_minus_point_pp_ci95": [
+          -2.41,
+          1.51
+        ],
+        "P_lcb_better": 0.709
+      },
+      "0.20": {
+        "lcb_minus_point_pp_ci95": [
+          -2.51,
+          1.55
+        ],
+        "P_lcb_better": 0.738
+      },
+      "0.25": {
+        "lcb_minus_point_pp_ci95": [
+          -2.66,
+          1.6
+        ],
+        "P_lcb_better": 0.781
+      },
+      "0.30": {
+        "lcb_minus_point_pp_ci95": [
+          -2.57,
+          1.07
+        ],
+        "P_lcb_better": 0.83
+      },
+      "0.35": {
+        "lcb_minus_point_pp_ci95": [
+          -2.52,
+          0.64
+        ],
+        "P_lcb_better": 0.83
+      },
+      "0.40": {
+        "lcb_minus_point_pp_ci95": [
+          -2.25,
+          0.54
+        ],
+        "P_lcb_better": 0.8
+      }
+    },
+    "homoscedastic": {
+      "0.05": {
+        "lcb_minus_point_pp_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_lcb_better": 0.0
+      },
+      "0.10": {
+        "lcb_minus_point_pp_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_lcb_better": 0.0
+      },
+      "0.15": {
+        "lcb_minus_point_pp_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_lcb_better": 0.0
+      },
+      "0.20": {
+        "lcb_minus_point_pp_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_lcb_better": 0.0
+      },
+      "0.25": {
+        "lcb_minus_point_pp_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_lcb_better": 0.0
+      },
+      "0.30": {
+        "lcb_minus_point_pp_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_lcb_better": 0.0
+      },
+      "0.35": {
+        "lcb_minus_point_pp_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_lcb_better": 0.0
+      },
+      "0.40": {
+        "lcb_minus_point_pp_ci95": [
+          0.0,
+          0.0
+        ],
+        "P_lcb_better": 0.0
+      }
+    }
+  },
+  "protocol": "Supp. L protocol unchanged (src.aid_allocation.run): test split, fund the K clusters with lowest predicted wealth (point) or lowest mu - 1.645 sigma_tot (LCB); metric = share of true poorest-quintile clusters missed",
+  "at_20pct_budget": {
+    "ResNet SANE": {
+      "lcb": 0.49,
+      "oracle": 0.0,
+      "point": 0.477,
+      "random": 0.814,
+      "ucb": 0.476
+    },
+    "SANE-F": {
+      "lcb": 0.429,
+      "oracle": 0.0,
+      "point": 0.434,
+      "random": 0.814,
+      "ucb": 0.451
+    },
+    "homoscedastic": {
+      "lcb": 0.49,
+      "oracle": 0.0,
+      "point": 0.49,
+      "random": 0.814,
+      "ucb": 0.49
+    }
+  },
+  "lcb_beats_point_at_every_budget": {
+    "ResNet SANE": false,
+    "SANE-F": true,
+    "homoscedastic": false
+  },
+  "curve": [
+    {
+      "budget_frac": 0.05,
+      "strategy": "point",
+      "missed_poor_frac": 0.8445,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.8521,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.8578,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.7501,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "random",
+      "missed_poor_frac": 0.9478,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "point",
+      "missed_poor_frac": 0.7117,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.7202,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.7146,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.5002,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "random",
+      "missed_poor_frac": 0.9066,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "point",
+      "missed_poor_frac": 0.587,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.5936,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.5865,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.2504,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "random",
+      "missed_poor_frac": 0.8592,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "point",
+      "missed_poor_frac": 0.4775,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.4898,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.4756,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "random",
+      "missed_poor_frac": 0.8137,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "point",
+      "missed_poor_frac": 0.3684,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.4016,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.3698,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "random",
+      "missed_poor_frac": 0.7672,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "point",
+      "missed_poor_frac": 0.2883,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.3125,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.2826,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "random",
+      "missed_poor_frac": 0.7183,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "point",
+      "missed_poor_frac": 0.2266,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.2376,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.221,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "random",
+      "missed_poor_frac": 0.6705,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "point",
+      "missed_poor_frac": 0.1565,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.1636,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.1569,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "random",
+      "missed_poor_frac": 0.6188,
+      "model": "ResNet SANE"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "point",
+      "missed_poor_frac": 0.8431,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.8421,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.8445,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.7501,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "random",
+      "missed_poor_frac": 0.9478,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "point",
+      "missed_poor_frac": 0.6961,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.6913,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.7027,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.5002,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "random",
+      "missed_poor_frac": 0.9066,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "point",
+      "missed_poor_frac": 0.5571,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.5524,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.5714,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.2504,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "random",
+      "missed_poor_frac": 0.8592,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "point",
+      "missed_poor_frac": 0.4343,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.4291,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.4514,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "random",
+      "missed_poor_frac": 0.8137,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "point",
+      "missed_poor_frac": 0.3352,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.3229,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.3442,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "random",
+      "missed_poor_frac": 0.7672,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "point",
+      "missed_poor_frac": 0.2489,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.2319,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.2589,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "random",
+      "missed_poor_frac": 0.7183,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "point",
+      "missed_poor_frac": 0.1759,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.1655,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.1863,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "random",
+      "missed_poor_frac": 0.6705,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "point",
+      "missed_poor_frac": 0.1152,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.1038,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.1238,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "random",
+      "missed_poor_frac": 0.6188,
+      "model": "SANE-F"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "point",
+      "missed_poor_frac": 0.854,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.854,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.854,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.7501,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.05,
+      "strategy": "random",
+      "missed_poor_frac": 0.9478,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "point",
+      "missed_poor_frac": 0.7131,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.7131,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.7131,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.5002,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.1,
+      "strategy": "random",
+      "missed_poor_frac": 0.9066,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "point",
+      "missed_poor_frac": 0.5875,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.5875,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.5875,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.2504,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.15,
+      "strategy": "random",
+      "missed_poor_frac": 0.8592,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "point",
+      "missed_poor_frac": 0.4903,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.4903,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.4903,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.2,
+      "strategy": "random",
+      "missed_poor_frac": 0.8137,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "point",
+      "missed_poor_frac": 0.3907,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.3907,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.3907,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.25,
+      "strategy": "random",
+      "missed_poor_frac": 0.7672,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "point",
+      "missed_poor_frac": 0.2963,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.2963,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.2963,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.3,
+      "strategy": "random",
+      "missed_poor_frac": 0.7183,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "point",
+      "missed_poor_frac": 0.2176,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.2176,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.2176,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.35,
+      "strategy": "random",
+      "missed_poor_frac": 0.6705,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "point",
+      "missed_poor_frac": 0.1503,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "lcb",
+      "missed_poor_frac": 0.1503,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "ucb",
+      "missed_poor_frac": 0.1503,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "oracle",
+      "missed_poor_frac": 0.0,
+      "model": "homoscedastic"
+    },
+    {
+      "budget_frac": 0.4,
+      "strategy": "random",
+      "missed_poor_frac": 0.6188,
+      "model": "homoscedastic"
+    }
+  ]
+}

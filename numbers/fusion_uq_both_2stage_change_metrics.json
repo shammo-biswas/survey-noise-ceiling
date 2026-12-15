@@ -1,0 +1,20 @@
+{
+  "source": "uq_both_2stage",
+  "mean_rho_cluster": 0.853924967704938,
+  "satellite_share_cluster": 0.14607503229506202,
+  "holdout": {
+    "n_units": 331,
+    "reps": 20,
+    "mse": {
+      "raw": 0.2065567439070235,
+      "fused": 0.18715632603985102,
+      "satellite": 0.29364144160443395
+    },
+    "gain_vs_raw_raw": 0.0,
+    "gain_vs_raw_fused": 0.09392294582211802,
+    "gain_vs_raw_satellite": -0.42160181289752274,
+    "fused_winrate": 0.584441087613293
+  },
+  "mean_rho_district": 0.9077190516124618,
+  "satellite_share_district": 0.0922809483875382
+}

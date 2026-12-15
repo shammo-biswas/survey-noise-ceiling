@@ -1,0 +1,3 @@
+group,radius_km,sigma_disp2_bound,sigma_a2_sampling,disp/sampling_ratio
+urban,2.0,0.2579,0.0455,5.67
+rural,5.0,0.1631,0.2455,0.66

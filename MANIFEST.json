@@ -1,0 +1,308 @@
+{
+  "artifact_bundle": "SANE supplement",
+  "generated": "2026-08-01",
+  "code": {
+    "package": "src",
+    "entry_point_prefix": "python -m src.",
+    "python": ">=3.10",
+    "requirements": "requirements.txt"
+  },
+  "data": {
+    "sustainbench_dhs_asset": {
+      "clusters": 86936,
+      "countries": 48,
+      "split": "country-wise (train 59617 / val 16776 / test 10543)",
+      "note": "public benchmark; not redistributed here"
+    },
+    "lsms_isa_nigeria": {
+      "id": "NGA_2010-2019_NUPD_v01_M",
+      "waves": [
+        1,
+        2
+      ],
+      "wave_years": [
+        "2010/11",
+        "2012/13"
+      ],
+      "accessed": "2026-07-21",
+      "note": "World Bank Microdata Library; free to researchers on registration"
+    }
+  },
+  "artifacts": {
+    "aid_allocation.csv": {
+      "sha256": "defff23f6aa43d81335049daeb450d327ecbabb8e841f3a1c3b4201625d0be2a",
+      "bytes": 3573,
+      "command": "python -m src.aid_allocation"
+    },
+    "aid_allocation_at20.json": {
+      "sha256": "2c51227264d777700b2b7dd494620bbc76284f9c1d79c0a2c8f373c9faf76d3c",
+      "bytes": 1267,
+      "command": "python -m src.aid_allocation"
+    },
+    "ceilings_canonical.json": {
+      "sha256": "d456ff02834321b23e3ce97f8fa9309248f246e2324b37cd859c8ffa6c25ef71",
+      "bytes": 2633,
+      "command": "python -m src.canonical_ceiling"
+    },
+    "clt_check.json": {
+      "sha256": "71206d43e5a43f0f621e1d01d90c2a00d75e452692f27c365d3641b97d3945fa",
+      "bytes": 1247,
+      "command": "python -m src.lsms_validate"
+    },
+    "delta_admin_resnet_difflevels_metrics.json": {
+      "sha256": "8e28769c14a91a106194fb384a7cbb50f9e697f0a0bb7a6ad51ec44379aa968f",
+      "bytes": 787,
+      "command": "see README pipeline"
+    },
+    "delta_admin_resnet_difflevels_uq_metrics.json": {
+      "sha256": "d566b6150a63e8b88033bc35144a41bc6773e3bba334d09cb6418803855a94d3",
+      "bytes": 1070,
+      "command": "see README pipeline"
+    },
+    "delta_admin_resnet_ridge_metrics.json": {
+      "sha256": "fb70472b97608578cf8e3b794182d589477d98c2db44f557edf646757e58f381",
+      "bytes": 783,
+      "command": "see README pipeline"
+    },
+    "delta_admin_sanef_difflevels_metrics.json": {
+      "sha256": "43cd4fd5ce7df786448c90bde29058b3213ccf56ed30f6a3fd53c5b5b1d99201",
+      "bytes": 784,
+      "command": "see README pipeline"
+    },
+    "delta_admin_sanef_difflevels_uq_metrics.json": {
+      "sha256": "ee04123aff4147371e1d87a2e872ae00b010b5286ba352de7daa7c39cc196c40",
+      "bytes": 1068,
+      "command": "see README pipeline"
+    },
+    "district_year_sizes.json": {
+      "sha256": "14809fc2e0084ab751a23abbcfdc632797f049c524267ce149745564bf245bc1",
+      "bytes": 140,
+      "command": "python -m src.change_admin"
+    },
+    "experiment_log.csv": {
+      "sha256": "74e0ef24c94dc269934e0e422b6e24f2f370ab0882adcb7b4ba19b9fdfe16397",
+      "bytes": 49726,
+      "command": "appended by every training/eval entry point"
+    },
+    "fh_baseline.json": {
+      "sha256": "eac2465f64a9b73365c014cbf06392bcde1dec04f16505b9556227c4d996e1a0",
+      "bytes": 335,
+      "command": "python -m src.fh_baseline"
+    },
+    "fusion_hybridsane_both_flag_2stage_level_metrics.json": {
+      "sha256": "db07b66002b728451944c28508184cef2c2034ac15f7e5b0d68f93824919f4fa",
+      "bytes": 993,
+      "command": "see README pipeline"
+    },
+    "fusion_uq_both_2stage_change_metrics.json": {
+      "sha256": "852a072d1481dd6c57a401b9c7f88040bc343f96e77daa2617adca5ea7eebaac",
+      "bytes": 564,
+      "command": "see README pipeline"
+    },
+    "fusion_uq_both_2stage_level_metrics.json": {
+      "sha256": "2e8b54d777216ac05dcf471bf30057d1622a1d2590184ba7a54f025bec1f9544",
+      "bytes": 978,
+      "command": "see README pipeline"
+    },
+    "fusion_uq_both_gls_lr0.0002_wd0.01_ema_fbn_level_metrics.json": {
+      "sha256": "21c144fa03b7d77f87fc9a346111336e9be59194f2ae122441ca97a6ac7f1158",
+      "bytes": 998,
+      "command": "see README pipeline"
+    },
+    "hybridsane_both_flag_2stage_test_uq_subgroups.csv": {
+      "sha256": "93e722549623d18206dcb88d2e962f9259ef1f27e91cf0d7f19d3ae986f73b5c",
+      "bytes": 1941,
+      "command": "see README pipeline"
+    },
+    "hybridsane_both_flag_2stage_uq_metrics.json": {
+      "sha256": "60f0e8580fe8d122b59396d8f2d7abc177d78557cc840e6d74f8f037e2a862e1",
+      "bytes": 1860,
+      "command": "see README pipeline"
+    },
+    "lsms_validation.json": {
+      "sha256": "383e6c392336a35fb723dffe14150a62c18729befb532d24707365b1cb3f44e0",
+      "bytes": 1462,
+      "command": "python -m src.lsms_validate"
+    },
+    "power_analysis.csv": {
+      "sha256": "927784e96d1d4ee7190715c100c6851e15f9cbb9e8581914fc5736f98aff2228",
+      "bytes": 143,
+      "command": "python -m src.robustness --exp power"
+    },
+    "recalibration_table.csv": {
+      "sha256": "4826fb54605f903f95faca2e97c224c69658834c59fe111babc7535205b39133",
+      "bytes": 2134,
+      "command": "python -m src.recalibrate"
+    },
+    "reviewer_stats.json": {
+      "sha256": "d8eeb7f9703493cb66507bd4770db87d4c245250d963df32ea9414bb557208e1",
+      "bytes": 6069,
+      "command": "python -m src.reviewer_stats"
+    },
+    "robust_folded_ceiling.json": {
+      "sha256": "471f134246912c2b4389749f367425dbf83ed61811b771bac1108c059a108e25",
+      "bytes": 212,
+      "command": "python -m src.robustness --exp all"
+    },
+    "robust_jitter.csv": {
+      "sha256": "d3f9f7db5b0478af9c2eaf31b4299b5020bba2720d7540a04a70e598525f5c85",
+      "bytes": 130,
+      "command": "python -m src.robustness --exp jitter"
+    },
+    "robust_s2band.csv": {
+      "sha256": "afea51f8df872f031ab7b56def742ec1eb1acb5fb2265187362e0500d40a9f80",
+      "bytes": 161,
+      "command": "python -m src.robustness --exp s2band"
+    },
+    "s2_estimates.json": {
+      "sha256": "37353e202f7dc31d741a479d62eb1e465790a683a031132da9f47f65479bb857",
+      "bytes": 672,
+      "command": "python -m src.estimate_s2"
+    },
+    "s2_heterogeneity.json": {
+      "sha256": "b305ec6bf2fbe59f30564f6d3638daa2ce17019b2f40d975c44b3521bb172233",
+      "bytes": 407,
+      "command": "python -m src.estimate_s2"
+    },
+    "s2_per_country.csv": {
+      "sha256": "642247b0f7333f7b08265eb92cc52b538a89d5c5049320618f5ba2310bceacf4",
+      "bytes": 1048,
+      "command": "python -m src.estimate_s2"
+    },
+    "semivariogram_R.csv": {
+      "sha256": "c0426c0aa8bee776f745adef829996aa88b3d1fb58527134ad53ce6621528274",
+      "bytes": 786,
+      "command": "python -m src.robustness --exp jitter"
+    },
+    "semivariogram_U.csv": {
+      "sha256": "b7a68d47d42ad544918902edda7d3c7fceccc1e9de4aa4308c67f88940e4f168",
+      "bytes": 795,
+      "command": "python -m src.robustness --exp jitter"
+    },
+    "table1_level.csv": {
+      "sha256": "b263ff62342263686dc519af2610f2b1ff8400b01123e14eef491c1ee1c40d2c",
+      "bytes": 7867,
+      "command": "python -m src.paper_tables"
+    },
+    "table2_subgroups.csv": {
+      "sha256": "7bab76cdaef271337da500b3d9b3482daa1b927c7d8ddc040040a5d19630a088",
+      "bytes": 9676,
+      "command": "python -m src.paper_tables"
+    },
+    "table3_delta.csv": {
+      "sha256": "ff0ae5f941e2c5af3e7e3f21d0829b1be1c9d4c353f69b89f49fadd3acac3d30",
+      "bytes": 1296,
+      "command": "python -m src.paper_tables"
+    },
+    "table4_gap.csv": {
+      "sha256": "e02876646ac9353cea48d198763d8b08b0e3187b62e371d9f9dca95537cb8e9e",
+      "bytes": 221,
+      "command": "python -m src.paper_tables"
+    },
+    "uq_both_2stage_test_uq_subgroups.csv": {
+      "sha256": "23f3bc270a3637379c50d4566e3d49de14a658a04f5fe7134c4cd7444764625d",
+      "bytes": 1942,
+      "command": "see README pipeline"
+    },
+    "uq_both_2stage_uq_metrics.json": {
+      "sha256": "e03e54475dc9b87993460f9065a10ccf623b6f6312346b2ab6d609b7d2067b39",
+      "bytes": 1852,
+      "command": "see README pipeline"
+    },
+    "uq_both_gls_lr0.0002_wd0.01_ema_fbn_omega2.json": {
+      "sha256": "0e64e433c3c480821255267abe275cf2c30debc4ff4475457d2536b2f234b84b",
+      "bytes": 167,
+      "command": "see README pipeline"
+    },
+    "uq_homo_lr0.0002_wd0.01_ema_fbn_uq_metrics.json": {
+      "sha256": "a5a84a2b4364f40dcfcee83df02bf7edf0e35f646ae45a8c12078e6067945c77",
+      "bytes": 1864,
+      "command": "see README pipeline"
+    },
+    "validate_aggregation.csv": {
+      "sha256": "a9c995c0f96a6190ed1f7fd1b8c7ff7e5a6c7efd7e13b5f9d4609bfc8e8b3176",
+      "bytes": 164,
+      "command": "python -m src.validate_noise_model --exp aggregation"
+    },
+    "validate_pairslope.csv": {
+      "sha256": "5af3c72cb170ea1418b1ffddeaba9720a232c5fddd70265202810204c42e7d80",
+      "bytes": 119,
+      "command": "python -m src.validate_noise_model --exp pairslope"
+    },
+    "validate_synthetic.csv": {
+      "sha256": "b9a2f0d1b64ca66caace3836543dd58b1fbbd567b49722bc0858ff9e1e127319",
+      "bytes": 425,
+      "command": "python -m src.validate_noise_model --exp synthetic"
+    },
+    "vignette_numbers.json": {
+      "sha256": "01bbc722a139816540bf3b8c36e3a9796b72c7ea3a312331feb324e9ffe82da1",
+      "bytes": 490,
+      "command": "python -m src.robustness --exp power"
+    }
+  },
+  "figures": {},
+  "figure_source": {
+    "cluster_change_scatter": "python -m src.figures_extra",
+    "lsms_1overn": "python -m src.figures_extra",
+    "semivariogram": "python -m src.figures_extra"
+  },
+  "timesplit": {
+    "baseline_rf_metrics.json": {
+      "sha256": "400dc2cc261a6348225e43cf312d31263c888b119e14287b2c1cabfb44cfbff3",
+      "bytes": 760,
+      "command": "python -m src.train_uq --split time  (SB_OUTPUT_DIR=outputs_timesplit)"
+    },
+    "baseline_ridge_metrics.json": {
+      "sha256": "6828096595e7a29116ab32126e9574e00bfac519114a412e1b4fe30fbc3042ee",
+      "bytes": 764,
+      "command": "python -m src.train_uq --split time  (SB_OUTPUT_DIR=outputs_timesplit)"
+    },
+    "baseline_summary.csv": {
+      "sha256": "b1b302e481f7f8b8d82ae6f37b1ae45c26424224046ee9db0d4bb7ca67ddbfdb",
+      "bytes": 102,
+      "command": "python -m src.train_uq --split time  (SB_OUTPUT_DIR=outputs_timesplit)"
+    },
+    "uq_both_lr0.0002_wd0.01_ema_fbn_metrics.json": {
+      "sha256": "ed9528cc0ea18b1dced48a99a75a4fc568a7e4c104b8a36945dfd0085e876c53",
+      "bytes": 781,
+      "command": "python -m src.train_uq --split time  (SB_OUTPUT_DIR=outputs_timesplit)"
+    },
+    "uq_both_lr0.0002_wd0.01_ema_fbn_uq_metrics.json": {
+      "sha256": "defa71817fc2e22c7c29e23738a875d50607fd4a0b2fce02b1dcf0cc42a2be00",
+      "bytes": 1866,
+      "command": "python -m src.train_uq --split time  (SB_OUTPUT_DIR=outputs_timesplit)"
+    },
+    "uq_homo_lr0.0002_wd0.01_ema_fbn_metrics.json": {
+      "sha256": "71db9be50f3dd0b8defe9991e794abee25a533c77c5184f23d9da50d036b493e",
+      "bytes": 780,
+      "command": "python -m src.train_uq --split time  (SB_OUTPUT_DIR=outputs_timesplit)"
+    },
+    "uq_homo_lr0.0002_wd0.01_ema_fbn_uq_metrics.json": {
+      "sha256": "775d86f05d7c55182b55b41214d9072aef8c536a3961cadbd27b6150d06c829f",
+      "bytes": 1862,
+      "command": "python -m src.train_uq --split time  (SB_OUTPUT_DIR=outputs_timesplit)"
+    }
+  },
+  "water": {
+    "uq_both_water_index_lr0.0002_wd0.01_ema_fbn_metrics.json": {
+      "sha256": "aab126a6076a36ac12c04914f60e90dede971303ea4537b09b49b2ac46f3f9b7",
+      "bytes": 795,
+      "command": "python -m src.train_uq --target water_index  (SB_OUTPUT_DIR=outputs_water)"
+    },
+    "uq_both_water_index_lr0.0002_wd0.01_ema_fbn_uq_metrics.json": {
+      "sha256": "934133db1799787718b46644e2d67c4d3363036c1ef0fb2d58d3a4bae175b6ec",
+      "bytes": 1876,
+      "command": "python -m src.train_uq --target water_index  (SB_OUTPUT_DIR=outputs_water)"
+    },
+    "uq_homo_water_index_lr0.0002_wd0.01_ema_fbn_metrics.json": {
+      "sha256": "36ca5e9bb0580490ccb4a7f390140de31394e1177c562c2716f1203098417f40",
+      "bytes": 793,
+      "command": "python -m src.train_uq --target water_index  (SB_OUTPUT_DIR=outputs_water)"
+    },
+    "uq_homo_water_index_lr0.0002_wd0.01_ema_fbn_uq_metrics.json": {
+      "sha256": "42969c165aef0d083bc1f677494e96981d8a213d45a3908e66dc3c19380ebb3c",
+      "bytes": 1880,
+      "command": "python -m src.train_uq --target water_index  (SB_OUTPUT_DIR=outputs_water)"
+    }
+  }
+}

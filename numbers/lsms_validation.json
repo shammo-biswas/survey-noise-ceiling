@@ -1,0 +1,63 @@
+{
+  "dataset": "LSMS-ISA Nigeria GHS-Panel (NUPD), housing module V",
+  "V1_s2_recovery_estimator": {
+    "s2_true_microdata": 0.356,
+    "s2_estimated_labels_only": 0.001,
+    "ratio_est_over_true": 0.003,
+    "t_stat": -0.23,
+    "n_ea_waves": 820,
+    "median_hh_per_ea": 10
+  },
+  "V1b_subsampling_1_over_n_law": {
+    "s2_from_subsampling_slope": 0.659,
+    "s2_true_within_ea": 0.646,
+    "ratio": 1.019,
+    "n_eas_used": 90,
+    "curve": [
+      {
+        "n": 3,
+        "var_observed": 0.1916,
+        "mean_correction": 0.2881,
+        "var_predicted": 0.1862
+      },
+      {
+        "n": 5,
+        "var_observed": 0.0992,
+        "mean_correction": 0.1548,
+        "var_predicted": 0.1
+      },
+      {
+        "n": 8,
+        "var_observed": 0.0526,
+        "mean_correction": 0.0798,
+        "var_predicted": 0.0515
+      },
+      {
+        "n": 10,
+        "var_observed": 0.0345,
+        "mean_correction": 0.0548,
+        "var_predicted": 0.0354
+      },
+      {
+        "n": 15,
+        "var_observed": 0.0135,
+        "mean_correction": 0.0214,
+        "var_predicted": 0.0139
+      }
+    ]
+  },
+  "V2_true_panel_change": {
+    "n_panel_eas": 408,
+    "waves": [
+      1,
+      2
+    ],
+    "var_change_total": 0.055,
+    "sampling_noise": 0.045,
+    "sampling_share_pct": 82.0,
+    "real_change_var": 0.01,
+    "real_share_pct": 18.0,
+    "spatial_mismatch": 0.0,
+    "note": "same EAs revisited => spatial mismatch is ZERO by design"
+  }
+}

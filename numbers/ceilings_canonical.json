@@ -1,0 +1,84 @@
+{
+  "_note": "AUTHORITATIVE ceilings; supersedes noise_floor.json / gap_decomposition*.json / robust_s2band.csv for the paper.",
+  "level": {
+    "n": 10543,
+    "r2": 0.686519507664868,
+    "mean_var_a": 0.15647504869515286,
+    "var_y": 4.641151872898885,
+    "lambda": 0.966285298783507,
+    "ceiling": 0.966285298783507,
+    "r2_corrected": 0.7104728888343363
+  },
+  "change_cluster": {
+    "n": 13086,
+    "r2": 0.0036175801863498292,
+    "mean_var_a": 0.3051908540081501,
+    "var_y": 0.9466751739622167,
+    "lambda": 0.6776181921716574,
+    "ceiling": 0.6776181921716574,
+    "r2_corrected": 0.005338670401920684
+  },
+  "change_district": {
+    "n": 316,
+    "r2": 0.49049996073552654,
+    "mean_var_a": 0.018667605802244563,
+    "var_y": 0.4115369532949494,
+    "lambda": 0.9546392962945773,
+    "ceiling": 0.9546392962945773,
+    "r2_corrected": 0.5138065891896522
+  },
+  "gap_decomposition": {
+    "r2_level": 0.686519507664868,
+    "r2_change": 0.0036175801863498292,
+    "gap": 0.6829019274785182,
+    "lambda_level": 0.966285298783507,
+    "lambda_change": 0.6776181921716574,
+    "r2_corrected_level": 0.7104728888343363,
+    "r2_corrected_change": 0.005338670401920684,
+    "gap_noise_irreducible": 0.20509015314597012,
+    "gap_model_addressable": 0.47781177433254807,
+    "noise_share_of_gap": 0.3003215321169548
+  },
+  "headline_noise_share_pct": 30.0,
+  "gap_decomposition_with_displacement": {
+    "r2_level": 0.686519507664868,
+    "r2_change": 0.0036175801863498292,
+    "gap": 0.6829019274785182,
+    "lambda_level": 0.9232637720361447,
+    "lambda_change": 0.26325349076186033,
+    "r2_corrected_level": 0.7435789516043001,
+    "r2_corrected_change": 0.01374181278994815,
+    "gap_noise_irreducible": 0.49076975299799164,
+    "gap_model_addressable": 0.19213217448052658,
+    "noise_share_of_gap": 0.718653342816095
+  },
+  "headline_noise_share_pct_with_disp": 71.9,
+  "s2_band": [
+    {
+      "band": "CI_low",
+      "s2": 1.155,
+      "lambda_level": 0.983,
+      "ceiling_change_cluster": 0.838,
+      "ceiling_change_district": 0.977
+    },
+    {
+      "band": "point",
+      "s2": 2.298,
+      "lambda_level": 0.966,
+      "ceiling_change_cluster": 0.678,
+      "ceiling_change_district": 0.955
+    },
+    {
+      "band": "CI_high",
+      "s2": 3.745,
+      "lambda_level": 0.945,
+      "ceiling_change_cluster": 0.475,
+      "ceiling_change_district": 0.926
+    }
+  ],
+  "sources": {
+    "level": "outputs/metrics/uq_both_2stage_preds.parquet",
+    "cluster_change": "outputs/metrics/delta_both_nn_time_preds.parquet",
+    "district_change": "outputs/metrics/delta_admin_difflevels_preds.parquet"
+  }
+}

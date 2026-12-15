@@ -1,0 +1,181 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr12",
+  "protocol": "Leave-out s^2: the within-stratum estimator re-run on the labels without Colombia and Egypt (all their surveys), and on those two alone. Ceilings use the canonical test sets (level: ResNet flagship; cluster change: delta_both_nn_time; district change: GADM 4.1 units, cr3). 'rescale' = canonical s^2-band rule (same per-cluster var_a x s2/2.298, as for the submitted CI band); 'groups' = urban/rural s^2 re-estimated within the subset. lambda is reported unclipped: a value <= 0 means the implied sampling variance alone exceeds the label variance.",
+  "r2": {
+    "level": 0.6865,
+    "change_cluster": 0.0036,
+    "change_district_gadm": 0.198
+  },
+  "all_surveys_as_submitted": {
+    "s2": 2.298,
+    "t": 5.09,
+    "n_clusters": 82786,
+    "n_strata": 2158,
+    "groups": {
+      "R": 5.56,
+      "U": 0.89
+    },
+    "rescale": {
+      "lambda_level": 0.966,
+      "lambda_change_cluster": 0.678,
+      "lambda_change_district_gadm": 0.909,
+      "lambda_level_with_disp": 0.923,
+      "lambda_change_cluster_with_disp": 0.263,
+      "sampling_share_of_var_dy_cluster_pct": 32.2,
+      "headline_noise_share_of_gap_pct": 30.0,
+      "noise_share_with_disp_pct": 71.9,
+      "sec37_split_pct": {
+        "sampling": 27.9,
+        "mismatch": 42.7,
+        "real_change_remainder": 29.3,
+        "real_change_variance": 0.257
+      }
+    },
+    "groups_reestimated": {
+      "lambda_level": 0.966,
+      "lambda_change_cluster": 0.678,
+      "lambda_change_district_gadm": 0.909,
+      "lambda_level_with_disp": 0.923,
+      "lambda_change_cluster_with_disp": 0.263,
+      "sampling_share_of_var_dy_cluster_pct": 32.2,
+      "headline_noise_share_of_gap_pct": 30.0,
+      "noise_share_with_disp_pct": 71.9,
+      "sec37_split_pct": {
+        "sampling": 27.9,
+        "mismatch": 42.7,
+        "real_change_remainder": 29.3,
+        "real_change_variance": 0.257
+      }
+    }
+  },
+  "excluding_CO_EG": {
+    "s2": 6.466,
+    "t": 8.21,
+    "n_clusters": 76462,
+    "n_strata": 2050,
+    "groups": {
+      "R": 10.99,
+      "U": 2.93
+    },
+    "rescale": {
+      "lambda_level": 0.905,
+      "lambda_change_cluster": 0.093,
+      "lambda_change_district_gadm": 0.744,
+      "lambda_level_with_disp": 0.862,
+      "lambda_change_cluster_with_disp": -0.321,
+      "sampling_share_of_var_dy_cluster_pct": 90.7,
+      "headline_noise_share_of_gap_pct": 90.2,
+      "noise_share_with_disp_pct": "undefined: sampling + displacement exceed Var(dy)",
+      "sec37_split_pct": {
+        "sampling": 78.6,
+        "mismatch": -27.5,
+        "real_change_remainder": 48.9,
+        "real_change_variance": 0.428
+      }
+    },
+    "groups_reestimated": {
+      "lambda_level": 0.929,
+      "lambda_change_cluster": 0.327,
+      "lambda_change_district_gadm": 0.744,
+      "lambda_level_with_disp": 0.886,
+      "lambda_change_cluster_with_disp": -0.087,
+      "sampling_share_of_var_dy_cluster_pct": 67.3,
+      "headline_noise_share_of_gap_pct": 65.1,
+      "noise_share_with_disp_pct": "undefined: sampling + displacement exceed Var(dy)",
+      "sec37_split_pct": {
+        "sampling": 61.1,
+        "mismatch": -4.4,
+        "real_change_remainder": 43.3,
+        "real_change_variance": 0.379
+      }
+    }
+  },
+  "CO_EG_only": {
+    "s2": 0.261,
+    "t": 0.47,
+    "n_clusters": 6324,
+    "n_strata": 108,
+    "groups": {
+      "R": 0.57,
+      "U": 0.17
+    },
+    "rescale": {
+      "lambda_level": 0.996,
+      "lambda_change_cluster": 0.963,
+      "lambda_change_district_gadm": 0.99,
+      "lambda_level_with_disp": 0.953,
+      "lambda_change_cluster_with_disp": 0.549,
+      "sampling_share_of_var_dy_cluster_pct": 3.7,
+      "headline_noise_share_of_gap_pct": 3.3,
+      "noise_share_with_disp_pct": 42.6,
+      "sec37_split_pct": {
+        "sampling": 3.2,
+        "mismatch": 77.1,
+        "real_change_remainder": 19.7,
+        "real_change_variance": 0.173
+      }
+    },
+    "groups_reestimated": {
+      "lambda_level": 0.996,
+      "lambda_change_cluster": 0.965,
+      "lambda_change_district_gadm": 0.99,
+      "lambda_level_with_disp": 0.953,
+      "lambda_change_cluster_with_disp": 0.55,
+      "sampling_share_of_var_dy_cluster_pct": 3.5,
+      "headline_noise_share_of_gap_pct": 3.2,
+      "noise_share_with_disp_pct": 42.5,
+      "sec37_split_pct": {
+        "sampling": 3.2,
+        "mismatch": 76.9,
+        "real_change_remainder": 19.8,
+        "real_change_variance": 0.174
+      }
+    }
+  },
+  "semivariogram_admissibility": {
+    "rule": "s2_group <= s2_group_submitted x min_h semivariance(h)/sampling(h)",
+    "max_factor_over_submitted": {
+      "U": 4.883,
+      "R": 1.282
+    },
+    "max_admissible_group_s2": {
+      "U": 4.37,
+      "R": 7.13
+    },
+    "admissible": {
+      "all_surveys_as_submitted": {
+        "U": true,
+        "R": true
+      },
+      "excluding_CO_EG": {
+        "U": true,
+        "R": false
+      },
+      "CO_EG_only": {
+        "U": true,
+        "R": true
+      }
+    }
+  },
+  "largest_admissible_uniform_s2": {
+    "s2": 2.947,
+    "factor": 1.282,
+    "note": "canonical rescale rule at the semivariogram cap (binding group: rural, 0.5 km lag)",
+    "rescale": {
+      "lambda_level": 0.957,
+      "lambda_change_cluster": 0.587,
+      "lambda_change_district_gadm": 0.883,
+      "lambda_level_with_disp": 0.914,
+      "lambda_change_cluster_with_disp": 0.172,
+      "sampling_share_of_var_dy_cluster_pct": 41.3,
+      "headline_noise_share_of_gap_pct": 38.9,
+      "noise_share_with_disp_pct": 81.6,
+      "sec37_split_pct": {
+        "sampling": 35.8,
+        "mismatch": 31.8,
+        "real_change_remainder": 32.4,
+        "real_change_variance": 0.283
+      }
+    }
+  }
+}

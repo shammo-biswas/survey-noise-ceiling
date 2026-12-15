@@ -1,0 +1,112 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr6",
+  "pairs": "pairs_repeated.parquet: 13,378 pairs, 2 km urban / 5 km rural, median separation 1.31 km",
+  "method": "sampling = s_g^2/n1 + s_g^2/n2 (urban/rural s^2); mismatch = 2 x spatial semivariance gamma(h) from semivariogram_{U,R}.csv (sampling component already removed) evaluated at each pair's separation h; real = remainder",
+  "urban_share": 0.522,
+  "A_actual_separation_bin_lookup": {
+    "var_dy": 0.8755,
+    "sampling": 0.2446,
+    "mismatch": 0.3742,
+    "real": 0.2568,
+    "sampling_pct": 27.9,
+    "mismatch_pct": 42.7,
+    "real_pct": 29.3,
+    "sampling_pct_ci95_country": [
+      23.3,
+      32.9
+    ],
+    "mismatch_pct_ci95_country": [
+      38.2,
+      49.5
+    ],
+    "real_pct_ci95_country": [
+      18.4,
+      37.7
+    ],
+    "real_change_variance_ci95_country": [
+      0.139,
+      0.366
+    ],
+    "split_U": {
+      "sampling_pct": 9.0,
+      "mismatch_pct": 58.6,
+      "real_pct": 32.5
+    },
+    "split_R": {
+      "sampling_pct": 46.8,
+      "mismatch_pct": 27.1,
+      "real_pct": 26.0
+    }
+  },
+  "B_actual_separation_interpolated": {
+    "var_dy": 0.8755,
+    "sampling": 0.2446,
+    "mismatch": 0.375,
+    "real": 0.2559,
+    "sampling_pct": 27.9,
+    "mismatch_pct": 42.8,
+    "real_pct": 29.2,
+    "sampling_pct_ci95_country": [
+      23.3,
+      33.1
+    ],
+    "mismatch_pct_ci95_country": [
+      37.7,
+      49.8
+    ],
+    "real_pct_ci95_country": [
+      18.1,
+      37.8
+    ],
+    "real_change_variance_ci95_country": [
+      0.135,
+      0.371
+    ],
+    "split_U": {
+      "sampling_pct": 9.0,
+      "mismatch_pct": 58.6,
+      "real_pct": 32.5
+    },
+    "split_R": {
+      "sampling_pct": 46.8,
+      "mismatch_pct": 27.3,
+      "real_pct": 25.9
+    }
+  },
+  "C_full_2_5km_radius_for_every_pair": {
+    "var_dy": 0.8755,
+    "sampling": 0.2446,
+    "mismatch": 0.4252,
+    "real": 0.2058,
+    "sampling_pct": 27.9,
+    "mismatch_pct": 48.6,
+    "real_pct": 23.5,
+    "sampling_pct_ci95_country": [
+      23.0,
+      33.0
+    ],
+    "mismatch_pct_ci95_country": [
+      42.9,
+      56.6
+    ],
+    "real_pct_ci95_country": [
+      11.3,
+      32.6
+    ],
+    "real_change_variance_ci95_country": [
+      0.086,
+      0.321
+    ],
+    "split_U": {
+      "sampling_pct": 9.0,
+      "mismatch_pct": 61.8,
+      "real_pct": 29.3
+    },
+    "split_R": {
+      "sampling_pct": 46.8,
+      "mismatch_pct": 35.5,
+      "real_pct": 17.6
+    }
+  },
+  "recommendation": "A (each pair's actual separation). Mismatch between two places grows with their distance; C assumes every pair sits at the maximal 2/5 km separation although the median is 1.31 km, so it overstates mismatch for rural pairs, where the semivariogram still rises."
+}

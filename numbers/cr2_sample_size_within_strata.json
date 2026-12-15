@@ -1,0 +1,149 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr2",
+  "strata": "country x urban/rural x survey year x DHS admin-1, >= 8 clusters (the estimator's strata)",
+  "n_column": "n_asset: households contributing to the cluster asset index",
+  "clusters": 82786,
+  "n_strata": 2158,
+  "a_pooled_within_stratum": {
+    "corr_n_demeaned_wealth": -0.0286,
+    "corr_n_squared_deviation": -0.0313,
+    "corr_inv_n_squared_deviation": 0.0179,
+    "note": "pooled within-stratum (fixed-effects) correlations. The noise model PREDICTS corr(n, d^2) < 0 (smaller samples scatter more): that association is the identifying signal for s^2, not a confounder. A confounder would show up as corr(n, demeaned wealth) != 0.",
+    "corr_n_demeaned_wealth_U": -0.0614,
+    "corr_n_squared_deviation_U": -0.0147,
+    "corr_n_demeaned_wealth_R": -0.0049,
+    "corr_n_squared_deviation_R": -0.0458
+  },
+  "b_per_stratum": {
+    "n_strata_with_n_variation": 2105,
+    "corr_n_wealth": {
+      "median": -0.0444,
+      "iqr": [
+        -0.231,
+        0.145
+      ],
+      "mean": -0.0385,
+      "share_negative": 0.565,
+      "null_median_if_n_shuffled_within_strata_ci95": [
+        -0.0095,
+        0.0093
+      ]
+    },
+    "corr_n_squared_deviation": {
+      "median": -0.0288,
+      "iqr": [
+        -0.208,
+        0.118
+      ],
+      "share_negative": 0.551
+    }
+  },
+  "c_s2_with_wealth_controls": {
+    "base": {
+      "s2": 2.298,
+      "ci95_stratum_bootstrap": [
+        1.252,
+        3.602
+      ]
+    },
+    "ctrl_resnet_wealth_and_square": {
+      "s2": 2.419,
+      "ci95_stratum_bootstrap": [
+        1.369,
+        3.742
+      ]
+    },
+    "ctrl_sanef_wealth_and_square": {
+      "s2": 2.333,
+      "ci95_stratum_bootstrap": [
+        1.286,
+        3.631
+      ]
+    },
+    "strata_x_satellite_wealth_tercile": {
+      "s2": 1.528,
+      "ci95_stratum_bootstrap": [
+        0.64,
+        2.588
+      ]
+    },
+    "note": "wealth controls use satellite-predicted wealth (out-of-sample for val/test countries); controlling for the label itself is mechanical because d^2 is a function of y. Shipped band: [1.15, 3.74]. 500 stratum-bootstrap draws.",
+    "check_reproduces_shipped_s2": 2.298
+  },
+  "d_within_strata_share_of_n_variation": {
+    "estimation_sample": {
+      "n": 0.1045,
+      "inv_n": 0.2609,
+      "clusters": 82786,
+      "strata": 2158
+    },
+    "all_clusters": {
+      "n": 0.0958,
+      "inv_n": 0.2559,
+      "clusters": 86936
+    },
+    "note": "within-stratum sum of squares / total sum of squares (1 - between share)"
+  },
+  "e_source_of_n_variation": {
+    "deviation_from_stratum_mode": {
+      "share_below": 0.372,
+      "share_at": 0.446,
+      "share_above": 0.183,
+      "share_more_than_3_above": 0.035,
+      "mean": -0.379,
+      "skewness": 2.29
+    },
+    "share_of_within_stratum_SS_from_clusters_below_mode": 0.471,
+    "median_gap_to_stratum_max": 2.0,
+    "n_asset_vs_n_water": {
+      "share_clusters_n_water_gt_n_asset": 0.05,
+      "share_clusters_n_water_lt_n_asset": 0.0,
+      "median_difference_when_gt": 1.0
+    },
+    "what_public_data_can_and_cannot_show": "The public cluster file reports only n (households entering the asset index); it does not report the selected take, household result codes or vacant dwellings. Direct evidence that the within-stratum variation is non-response would need the DHS household recode (HV015 result codes) or the survey's response-rate tables. The public data show (i) n piles up at a stratum mode with a left tail, the pattern a fixed take with losses produces, and (ii) a share of clusters lies ABOVE the mode, which a pure fixed-take-minus-non-response story cannot produce.",
+    "f_identification": {
+      "identifying_weight": "sum over clusters of (1/n - stratum mean of 1/n)^2",
+      "share_weight_below_mode": 0.595,
+      "share_weight_above_mode": 0.324,
+      "top_surveys_by_weight": {
+        "CO-2010-6#": 0.423,
+        "EG-2014-6#": 0.249,
+        "PH-2008-5#": 0.076,
+        "IA-2015-7#": 0.046,
+        "PE-2004-5#": 0.028
+      },
+      "CO_and_EG": {
+        "share_clusters": 0.076,
+        "share_identifying_weight": 0.672,
+        "share_below_mode": 0.348,
+        "share_at_mode": 0.181,
+        "share_above_mode": 0.472,
+        "share_more_than_3_above": 0.182,
+        "skewness_of_deviation": 4.27,
+        "median_n": 11.0
+      },
+      "all_other_countries": {
+        "share_clusters": 0.924,
+        "share_identifying_weight": 0.328,
+        "share_below_mode": 0.374,
+        "share_at_mode": 0.468,
+        "share_above_mode": 0.159,
+        "share_more_than_3_above": 0.023,
+        "skewness_of_deviation": 0.18,
+        "median_n": 22.0
+      },
+      "n_range": {
+        "CO-2010-6#": [
+          5,
+          24
+        ],
+        "EG-2014-6#": [
+          5,
+          108
+        ]
+      },
+      "s2_excluding_CO_EG": 6.466,
+      "s2_CO_EG_only": 0.261
+    }
+  }
+}

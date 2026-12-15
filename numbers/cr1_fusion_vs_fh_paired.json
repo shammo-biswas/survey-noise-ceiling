@@ -1,0 +1,110 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr1",
+  "protocol": "Revisit pairs (pairs_repeated.parquet; 2 km urban / 5 km rural, >=3-year gap). Each round-one estimator is scored against the independent round-two survey label. Statistic = (MSE_FH - MSE_fused) / MSE_raw x 100, i.e. the extra MSE reduction from the satellite prior beyond Fay-Herriot, in points of raw MSE. Country-clustered paired bootstrap: countries resampled with replacement, the same draw applied to all estimators.",
+  "B": 3000,
+  "seed": 42,
+  "all_pairs": {
+    "n_pairs": 13378,
+    "n_countries": 33,
+    "mse": {
+      "raw": 0.9382,
+      "fh": 0.8603
+    },
+    "fh_gain_vs_raw_pct": 8.3,
+    "fh_gain_vs_raw_ci95": [
+      6.46,
+      10.5
+    ],
+    "uq_both_2stage": {
+      "label": "ResNet SANE (flagship of the submitted Table 3)",
+      "mse_fused": 0.8453,
+      "fused_gain_vs_raw_pct": 9.9,
+      "fused_gain_vs_raw_ci95": [
+        7.86,
+        11.9
+      ],
+      "increment_over_FH_pts_of_raw_mse": 1.6,
+      "increment_ci95": [
+        -0.15,
+        3.17
+      ],
+      "P_increment_gt_0": 0.962
+    },
+    "hybridsane_both_flag_2stage": {
+      "label": "SANE-F (DINOv3-SAT + spectral CNN)",
+      "mse_fused": 0.8236,
+      "fused_gain_vs_raw_pct": 12.21,
+      "fused_gain_vs_raw_ci95": [
+        10.22,
+        14.38
+      ],
+      "increment_over_FH_pts_of_raw_mse": 3.91,
+      "increment_ci95": [
+        2.18,
+        5.62
+      ],
+      "P_increment_gt_0": 1.0
+    }
+  },
+  "held_out_countries": {
+    "n_pairs": 4776,
+    "n_countries": 14,
+    "mse": {
+      "raw": 1.0397,
+      "fh": 0.9291
+    },
+    "fh_gain_vs_raw_pct": 10.63,
+    "fh_gain_vs_raw_ci95": [
+      7.39,
+      13.77
+    ],
+    "uq_both_2stage": {
+      "label": "ResNet SANE (flagship of the submitted Table 3)",
+      "mse_fused": 0.8987,
+      "fused_gain_vs_raw_pct": 13.56,
+      "fused_gain_vs_raw_ci95": [
+        11.13,
+        15.18
+      ],
+      "increment_over_FH_pts_of_raw_mse": 2.92,
+      "increment_ci95": [
+        -0.32,
+        5.34
+      ],
+      "P_increment_gt_0": 0.9627
+    },
+    "hybridsane_both_flag_2stage": {
+      "label": "SANE-F (DINOv3-SAT + spectral CNN)",
+      "mse_fused": 0.8717,
+      "fused_gain_vs_raw_pct": 16.15,
+      "fused_gain_vs_raw_ci95": [
+        14.56,
+        17.82
+      ],
+      "increment_over_FH_pts_of_raw_mse": 5.52,
+      "increment_ci95": [
+        2.08,
+        8.3
+      ],
+      "P_increment_gt_0": 1.0
+    }
+  },
+  "consistency_with_submission": {
+    "fh_file": {
+      "n_pairs": 13378,
+      "mse_raw": 0.9382,
+      "mse_fh": 0.8603,
+      "gain_pct": 8.3
+    },
+    "fusion_file_uq_both_2stage": {
+      "n_pairs": 13378,
+      "mse_fused": 0.8453,
+      "gain_pct": 9.9
+    },
+    "fusion_file_hybridsane_both_flag_2stage": {
+      "n_pairs": 13378,
+      "mse_fused": 0.8236,
+      "gain_pct": 12.21
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "model": "uq_both_gls_lr0.0002_wd0.01_ema_fbn",
+  "omega2": 0.242,
+  "two_omega2_change_floor": 0.484,
+  "var_dy_reference": 0.947,
+  "share_of_var_dy_pct": 51.1
+}

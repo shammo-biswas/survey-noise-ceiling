@@ -1,0 +1,413 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr3",
+  "protocol": "Held-out (val+test) country clusters; district-year = all clusters of a unit in one survey year (>=5 clusters), n-weighted means; pairs of the same unit >=3 years apart; test = second round >= 2015 (the Table 2 protocol). Difference-of-levels predictor. Country-clustered bootstrap (B=3000). lambda = 1 - mean(var_a)/Var(dy); lambda_with_displacement adds sum_i w_i^2 sigma_disp^2(urban_i) per round (the Eq. 8 term).",
+  "gadm": "GADM 4.1 level-1 polygons (current boundaries, same polygons for every round); clusters assigned by point-in-polygon on the released (displaced) coordinates, nearest polygon for points falling just outside (coast/borders)",
+  "assignment": {
+    "inside": 27185,
+    "nearest": 134,
+    "dropped_no_coords": 0
+  },
+  "adm1dhs_vs_gadm": {
+    "share_clusters_whose_adm1dhs_unit_is_split_across_gadm_units": 0.455
+  },
+  "uq_both_2stage": {
+    "label": "ResNet SANE (flagship of the submitted Table 3)",
+    "survey_admin1_codes_as_submitted": {
+      "n_pairs": 316,
+      "n_districts": 124,
+      "n_countries": 12,
+      "median_clusters_per_district_year": 20.0,
+      "r2": 0.4905,
+      "r2_ci95_country": [
+        0.174,
+        0.759
+      ],
+      "lambda": 0.9546,
+      "lambda_ci95_country": [
+        0.887,
+        0.99
+      ],
+      "r2_corrected": 0.5138,
+      "r2_corrected_ci95_country": [
+        0.195,
+        0.771
+      ],
+      "lambda_with_displacement": 0.9127,
+      "lambda_with_displacement_ci95_country": [
+        0.789,
+        0.978
+      ],
+      "per_country_pairs": {
+        "TZ": 164,
+        "ML": 32,
+        "ET": 25,
+        "SL": 20,
+        "AO": 16,
+        "BF": 13,
+        "BJ": 12,
+        "HT": 10,
+        "NP": 10,
+        "GN": 8,
+        "RW": 5,
+        "AM": 1
+      }
+    },
+    "gadm41_time_stable_admin1": {
+      "n_pairs": 414,
+      "n_districts": 152,
+      "n_countries": 13,
+      "median_clusters_per_district_year": 21.0,
+      "r2": 0.198,
+      "r2_ci95_country": [
+        0.062,
+        0.374
+      ],
+      "lambda": 0.909,
+      "lambda_ci95_country": [
+        0.854,
+        0.967
+      ],
+      "r2_corrected": 0.2178,
+      "r2_corrected_ci95_country": [
+        0.069,
+        0.387
+      ],
+      "lambda_with_displacement": 0.8253,
+      "lambda_with_displacement_ci95_country": [
+        0.721,
+        0.925
+      ],
+      "per_country_pairs": {
+        "TZ": 186,
+        "BU": 34,
+        "ET": 33,
+        "ML": 33,
+        "BF": 26,
+        "HT": 20,
+        "SL": 20,
+        "AO": 16,
+        "BJ": 12,
+        "AM": 11,
+        "NP": 10,
+        "GN": 8,
+        "RW": 5
+      }
+    },
+    "gadm41_robustness": {
+      "excluding_TZ": {
+        "n_pairs": 228,
+        "n_districts": 121,
+        "n_countries": 12,
+        "median_clusters_per_district_year": 35.0,
+        "r2": 0.2394,
+        "r2_ci95_country": [
+          0.03,
+          0.415
+        ],
+        "lambda": 0.9478,
+        "lambda_ci95_country": [
+          0.867,
+          0.975
+        ],
+        "r2_corrected": 0.2525,
+        "r2_corrected_ci95_country": [
+          0.034,
+          0.427
+        ],
+        "lambda_with_displacement": 0.8857,
+        "lambda_with_displacement_ci95_country": [
+          0.72,
+          0.941
+        ]
+      },
+      "min_10_clusters_per_district_year": {
+        "n_pairs": 356,
+        "n_districts": 142,
+        "n_countries": 13,
+        "median_clusters_per_district_year": 23.5,
+        "r2": 0.1186,
+        "r2_ci95_country": [
+          0.034,
+          0.266
+        ],
+        "lambda": 0.9114,
+        "lambda_ci95_country": [
+          0.863,
+          0.964
+        ],
+        "r2_corrected": 0.1301,
+        "r2_corrected_ci95_country": [
+          0.039,
+          0.277
+        ],
+        "lambda_with_displacement": 0.8274,
+        "lambda_with_displacement_ci95_country": [
+          0.735,
+          0.919
+        ]
+      },
+      "leave_one_country_out_r2": {
+        "AM": 0.191,
+        "AO": 0.139,
+        "BF": 0.205,
+        "BJ": 0.195,
+        "BU": 0.213,
+        "ET": 0.196,
+        "GN": 0.203,
+        "HT": 0.212,
+        "ML": 0.197,
+        "NP": 0.189,
+        "RW": 0.201,
+        "SL": 0.183,
+        "TZ": 0.239
+      },
+      "test_countries_only": {
+        "n_pairs": 142,
+        "n_districts": 74,
+        "n_countries": 7,
+        "median_clusters_per_district_year": 33.0,
+        "r2": 0.3062,
+        "r2_ci95_country": [
+          0.028,
+          0.511
+        ],
+        "lambda": 0.9578,
+        "lambda_ci95_country": [
+          0.843,
+          0.982
+        ],
+        "r2_corrected": 0.3197,
+        "r2_corrected_ci95_country": [
+          0.034,
+          0.519
+        ],
+        "lambda_with_displacement": 0.9071,
+        "lambda_with_displacement_ci95_country": [
+          0.671,
+          0.955
+        ]
+      },
+      "ridge_debias": {
+        "n_train_pairs": 83,
+        "r2_test": 0.0239,
+        "r2_plain_difference": 0.198
+      }
+    },
+    "gadm41_district_gap_decomposition": {
+      "r2_level": 0.6865,
+      "r2_change": 0.198,
+      "gap": 0.4885,
+      "lambda_level": 0.9663,
+      "lambda_change": 0.909,
+      "r2_corrected_level": 0.7105,
+      "r2_corrected_change": 0.2178,
+      "gap_noise_irreducible": 0.0407,
+      "gap_model_addressable": 0.4478,
+      "noise_share_of_gap": 0.0833
+    }
+  },
+  "hybridsane_both_flag_2stage": {
+    "label": "SANE-F (DINOv3-SAT + spectral CNN)",
+    "survey_admin1_codes_as_submitted": {
+      "n_pairs": 316,
+      "n_districts": 124,
+      "n_countries": 12,
+      "median_clusters_per_district_year": 20.0,
+      "r2": 0.3513,
+      "r2_ci95_country": [
+        0.093,
+        0.659
+      ],
+      "lambda": 0.9546,
+      "lambda_ci95_country": [
+        0.887,
+        0.99
+      ],
+      "r2_corrected": 0.3679,
+      "r2_corrected_ci95_country": [
+        0.104,
+        0.671
+      ],
+      "lambda_with_displacement": 0.9127,
+      "lambda_with_displacement_ci95_country": [
+        0.789,
+        0.978
+      ],
+      "per_country_pairs": {
+        "TZ": 164,
+        "ML": 32,
+        "ET": 25,
+        "SL": 20,
+        "AO": 16,
+        "BF": 13,
+        "BJ": 12,
+        "HT": 10,
+        "NP": 10,
+        "GN": 8,
+        "RW": 5,
+        "AM": 1
+      }
+    },
+    "gadm41_time_stable_admin1": {
+      "n_pairs": 414,
+      "n_districts": 152,
+      "n_countries": 13,
+      "median_clusters_per_district_year": 21.0,
+      "r2": 0.1022,
+      "r2_ci95_country": [
+        0.028,
+        0.193
+      ],
+      "lambda": 0.909,
+      "lambda_ci95_country": [
+        0.854,
+        0.967
+      ],
+      "r2_corrected": 0.1124,
+      "r2_corrected_ci95_country": [
+        0.032,
+        0.203
+      ],
+      "lambda_with_displacement": 0.8253,
+      "lambda_with_displacement_ci95_country": [
+        0.721,
+        0.925
+      ],
+      "per_country_pairs": {
+        "TZ": 186,
+        "BU": 34,
+        "ET": 33,
+        "ML": 33,
+        "BF": 26,
+        "HT": 20,
+        "SL": 20,
+        "AO": 16,
+        "BJ": 12,
+        "AM": 11,
+        "NP": 10,
+        "GN": 8,
+        "RW": 5
+      }
+    },
+    "gadm41_robustness": {
+      "excluding_TZ": {
+        "n_pairs": 228,
+        "n_districts": 121,
+        "n_countries": 12,
+        "median_clusters_per_district_year": 35.0,
+        "r2": 0.1077,
+        "r2_ci95_country": [
+          0.027,
+          0.216
+        ],
+        "lambda": 0.9478,
+        "lambda_ci95_country": [
+          0.867,
+          0.975
+        ],
+        "r2_corrected": 0.1136,
+        "r2_corrected_ci95_country": [
+          0.03,
+          0.223
+        ],
+        "lambda_with_displacement": 0.8857,
+        "lambda_with_displacement_ci95_country": [
+          0.72,
+          0.941
+        ]
+      },
+      "min_10_clusters_per_district_year": {
+        "n_pairs": 356,
+        "n_districts": 142,
+        "n_countries": 13,
+        "median_clusters_per_district_year": 23.5,
+        "r2": 0.0883,
+        "r2_ci95_country": [
+          0.023,
+          0.167
+        ],
+        "lambda": 0.9114,
+        "lambda_ci95_country": [
+          0.863,
+          0.964
+        ],
+        "r2_corrected": 0.0969,
+        "r2_corrected_ci95_country": [
+          0.026,
+          0.179
+        ],
+        "lambda_with_displacement": 0.8274,
+        "lambda_with_displacement_ci95_country": [
+          0.735,
+          0.919
+        ]
+      },
+      "leave_one_country_out_r2": {
+        "AM": 0.084,
+        "AO": 0.075,
+        "BF": 0.101,
+        "BJ": 0.104,
+        "BU": 0.101,
+        "ET": 0.099,
+        "GN": 0.106,
+        "HT": 0.114,
+        "ML": 0.124,
+        "NP": 0.104,
+        "RW": 0.103,
+        "SL": 0.091,
+        "TZ": 0.108
+      },
+      "test_countries_only": {
+        "n_pairs": 142,
+        "n_districts": 74,
+        "n_countries": 7,
+        "median_clusters_per_district_year": 33.0,
+        "r2": 0.1093,
+        "r2_ci95_country": [
+          0.009,
+          0.333
+        ],
+        "lambda": 0.9578,
+        "lambda_ci95_country": [
+          0.843,
+          0.982
+        ],
+        "r2_corrected": 0.1141,
+        "r2_corrected_ci95_country": [
+          0.01,
+          0.342
+        ],
+        "lambda_with_displacement": 0.9071,
+        "lambda_with_displacement_ci95_country": [
+          0.671,
+          0.955
+        ]
+      },
+      "ridge_debias": {
+        "n_train_pairs": 83,
+        "r2_test": 0.0001,
+        "r2_plain_difference": 0.1022
+      }
+    },
+    "gadm41_district_gap_decomposition": {
+      "r2_level": 0.7348,
+      "r2_change": 0.1022,
+      "gap": 0.6326,
+      "lambda_level": 0.9663,
+      "lambda_change": 0.909,
+      "r2_corrected_level": 0.7604,
+      "r2_corrected_change": 0.1124,
+      "gap_noise_irreducible": 0.0436,
+      "gap_model_addressable": 0.589,
+      "noise_share_of_gap": 0.0689
+    }
+  },
+  "check_reproduces_submitted_table2": {
+    "n_pairs": 316,
+    "r2": 0.4905,
+    "expected": {
+      "n_pairs": 316,
+      "r2": 0.4905
+    }
+  }
+}

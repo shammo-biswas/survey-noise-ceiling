@@ -1,0 +1,149 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr7",
+  "model": "hybridsane_both_flag_2stage_preds.parquet (SANE-F, test split)",
+  "test_sigma_e_quantiles": {
+    "0.1": 0.576,
+    "0.25": 0.662,
+    "0.5": 0.775,
+    "0.75": 0.892,
+    "0.9": 1.009
+  },
+  "tiles": [
+    {
+      "tile": "tile_1",
+      "DHSID_EA": "ML-2006-5#-00000036",
+      "n": 12,
+      "urban": "R",
+      "label": -3.809,
+      "prediction": -0.868,
+      "abs_error": 2.941,
+      "sigma_a": 0.68,
+      "sigma_e": 0.883,
+      "sigma_tot": 1.115,
+      "sigma_e_percentile_in_test": 0.735,
+      "share_of_var_tot_from_survey": 0.372
+    },
+    {
+      "tile": "tile_2",
+      "DHSID_EA": "AM-2010-6#-00000016",
+      "n": 19,
+      "urban": "U",
+      "label": 3.373,
+      "prediction": 2.915,
+      "abs_error": 0.458,
+      "sigma_a": 0.217,
+      "sigma_e": 0.469,
+      "sigma_tot": 0.516,
+      "sigma_e_percentile_in_test": 0.011,
+      "share_of_var_tot_from_survey": 0.177
+    },
+    {
+      "tile": "tile_3",
+      "DHSID_EA": "EG-2014-6#-05760102",
+      "n": 7,
+      "urban": "R",
+      "label": 2.834,
+      "prediction": 2.217,
+      "abs_error": 0.616,
+      "sigma_a": 0.891,
+      "sigma_e": 0.779,
+      "sigma_tot": 1.183,
+      "sigma_e_percentile_in_test": 0.508,
+      "share_of_var_tot_from_survey": 0.567
+    },
+    {
+      "tile": "tile_4",
+      "DHSID_EA": "AO-2011-6#-00000139",
+      "n": 37,
+      "urban": "R",
+      "label": -3.806,
+      "prediction": -1.895,
+      "abs_error": 1.911,
+      "sigma_a": 0.388,
+      "sigma_e": 0.733,
+      "sigma_tot": 0.829,
+      "sigma_e_percentile_in_test": 0.405,
+      "share_of_var_tot_from_survey": 0.218
+    },
+    {
+      "tile": "tile_5",
+      "DHSID_EA": "AO-2011-6#-00000001",
+      "n": 36,
+      "urban": "U",
+      "label": 3.473,
+      "prediction": 2.071,
+      "abs_error": 1.402,
+      "sigma_a": 0.158,
+      "sigma_e": 0.711,
+      "sigma_tot": 0.728,
+      "sigma_e_percentile_in_test": 0.354,
+      "share_of_var_tot_from_survey": 0.047
+    },
+    {
+      "tile": "tile_6",
+      "DHSID_EA": "BU-2016-7#-00000392",
+      "n": 30,
+      "urban": "U",
+      "label": 0.365,
+      "prediction": 0.351,
+      "abs_error": 0.014,
+      "sigma_a": 0.173,
+      "sigma_e": 1.035,
+      "sigma_tot": 1.049,
+      "sigma_e_percentile_in_test": 0.921,
+      "share_of_var_tot_from_survey": 0.027
+    }
+  ],
+  "panel_c_candidates_low_sigma_e": [
+    {
+      "DHSID_EA": "EG-2014-6#-00510404",
+      "n": 35,
+      "urban": "U",
+      "label": 3.058,
+      "prediction": 3.124,
+      "sigma_a": 0.16,
+      "sigma_e": 0.441,
+      "sigma_tot": 0.47
+    },
+    {
+      "DHSID_EA": "KY-2012-6#-00000268",
+      "n": 52,
+      "urban": "U",
+      "label": 2.852,
+      "prediction": 2.798,
+      "sigma_a": 0.131,
+      "sigma_e": 0.495,
+      "sigma_tot": 0.512
+    },
+    {
+      "DHSID_EA": "KY-2012-6#-00000311",
+      "n": 50,
+      "urban": "U",
+      "label": 2.683,
+      "prediction": 2.68,
+      "sigma_a": 0.134,
+      "sigma_e": 0.502,
+      "sigma_tot": 0.52
+    },
+    {
+      "DHSID_EA": "EG-2014-6#-01390207",
+      "n": 37,
+      "urban": "U",
+      "label": 2.989,
+      "prediction": 2.99,
+      "sigma_a": 0.155,
+      "sigma_e": 0.503,
+      "sigma_tot": 0.526
+    },
+    {
+      "DHSID_EA": "EG-2014-6#-01320304",
+      "n": 43,
+      "urban": "U",
+      "label": 2.871,
+      "prediction": 2.951,
+      "sigma_a": 0.144,
+      "sigma_e": 0.507,
+      "sigma_tot": 0.527
+    }
+  ]
+}

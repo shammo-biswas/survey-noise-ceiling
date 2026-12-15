@@ -1,0 +1,139 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr4",
+  "dataset": "LSMS-ISA Nigeria GHS-Panel (NUPD), housing module V; household index = PCA on dummy-coded housing characteristics, pooled over all waves",
+  "index_meta": {
+    "n_features": 20,
+    "n_dummies": 111,
+    "pc1_explained_pct": 8.8
+  },
+  "ea_key": "state x LGA x EA (the GHS 'ea' code is unique only within state x LGA)",
+  "formula": "sampling variance of an EA's change = s1^2/n1 + s2^2/n2 - 2 m c12/(n1 n2), m = households interviewed in both waves, c12 = their within-EA cross-wave covariance; fresh-draw counterfactual drops the covariance term (DHS-style independent samples at the same EAs)",
+  "A_provenance_of_submitted_numbers": {
+    "recomputed_with_submitted_method": {
+      "pc1": 82.0,
+      "pc5sum": 79.1,
+      "additive": 77.8,
+      "pc1_plus_N01_noise_seed0": 96.4,
+      "pc1_plus_N01_noise_20_seeds": {
+        "mean": 95.9,
+        "min": 82.4,
+        "max": 109.3
+      }
+    },
+    "submitted": {
+      "pc1": 82.0,
+      "pc5sum": 79.1,
+      "additive": 77.8,
+      "noise_injection": 96.4
+    },
+    "explanation": "82.0 = PC1 index (the value in lsms_validation.json); 79.1 = plain sum of the first five PC scores; 77.8 = simple additive index (mean of the standardised dummies). 78-82% is the range over these three index constructions. 96.4 = PC1 plus N(0,1) household noise, one draw (seed 0); the same control gives 92.9-101% across seeds, so it was a single noisy draw, not a stable figure. The last three were produced in a July robustness run, recorded in the internal notes, and never written to lsms_validation.json. All four use the merged (wave, ea) key and the independent-draw formula, so none of them survives the correction."
+  },
+  "B_corrected_waves_1_2": {
+    "waves": [
+      1,
+      2
+    ],
+    "panel_EAs": 497,
+    "var_change_total": 0.0574,
+    "sampling_share_panel_pct": 39.1,
+    "real_change_share_panel_pct": 60.9,
+    "sampling_share_fresh_draw_counterfactual_pct": 66.3,
+    "sampling_share_panel_ci95_EA_bootstrap": [
+      33.7,
+      46.6
+    ],
+    "sampling_share_fresh_draw_ci95_EA_bootstrap": [
+      56.5,
+      78.9
+    ],
+    "reinterviewed_households_per_EA": {
+      "mean": 9.25,
+      "median": 10.0,
+      "iqr": [
+        9.0,
+        10.0
+      ],
+      "min": 3,
+      "max": 10,
+      "share_of_wave2_households_reinterviewed": 0.993
+    },
+    "households_per_EA_wave1_median": 10.0,
+    "cross_wave_correlation": {
+      "pooled_households": 0.876,
+      "within_EA_households": 0.428,
+      "mean_c12": 0.0774,
+      "mean_within_EA_s2_wave1": 0.1863,
+      "mean_within_EA_s2_wave2": 0.1763,
+      "note": "the WITHIN-EA correlation is the one that enters the variance of an EA's change; the pooled figure (0.88) mostly reflects between-EA wealth differences"
+    }
+  },
+  "C_robustness": {
+    "pc1": {
+      "waves": [
+        1,
+        2
+      ],
+      "panel_EAs": 497,
+      "var_change_total": 0.0574,
+      "sampling_share_panel_pct": 39.1,
+      "real_change_share_panel_pct": 60.9,
+      "sampling_share_fresh_draw_counterfactual_pct": 66.3,
+      "sampling_share_panel_ci95_EA_bootstrap": [
+        33.7,
+        46.6
+      ],
+      "sampling_share_fresh_draw_ci95_EA_bootstrap": [
+        56.5,
+        78.9
+      ]
+    },
+    "pc5sum": {
+      "waves": [
+        1,
+        2
+      ],
+      "panel_EAs": 497,
+      "var_change_total": 0.0994,
+      "sampling_share_panel_pct": 49.9,
+      "real_change_share_panel_pct": 50.1,
+      "sampling_share_fresh_draw_counterfactual_pct": 73.0,
+      "sampling_share_panel_ci95_EA_bootstrap": [
+        43.2,
+        59.0
+      ],
+      "sampling_share_fresh_draw_ci95_EA_bootstrap": [
+        63.0,
+        85.3
+      ]
+    },
+    "additive": {
+      "waves": [
+        1,
+        2
+      ],
+      "panel_EAs": 497,
+      "var_change_total": 0.2559,
+      "sampling_share_panel_pct": 66.8,
+      "real_change_share_panel_pct": 33.2,
+      "sampling_share_fresh_draw_counterfactual_pct": 72.5,
+      "sampling_share_panel_ci95_EA_bootstrap": [
+        53.9,
+        82.8
+      ],
+      "sampling_share_fresh_draw_ci95_EA_bootstrap": [
+        58.7,
+        89.4
+      ]
+    },
+    "pc1_plus_N01_noise_20_seeds_panel_share": {
+      "mean": 87.0,
+      "min": 75.8,
+      "max": 101.2,
+      "note": "index measurement error pushes the sampling share UP"
+    },
+    "waves_available_in_housing_module": [
+      1,
+      2
+    ]
+  }
+}

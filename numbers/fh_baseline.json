@@ -1,0 +1,12 @@
+{
+  "n_pairs": 13378,
+  "mse": {
+    "raw": 0.9382002555113478,
+    "fh": 0.8603228327841339
+  },
+  "gain_vs_raw_pct": 8.3,
+  "mean_weight_on_label": 0.7976475587066831,
+  "note": "no-image Fay-Herriot shrinkage toward LOO stratum mean; same revisit protocol/pairs as the satellite fusion",
+  "gain_R_pct": 12.8,
+  "gain_U_pct": 3.65
+}

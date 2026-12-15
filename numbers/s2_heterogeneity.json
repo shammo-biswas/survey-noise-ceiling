@@ -1,0 +1,27 @@
+{
+  "era_le2011": {
+    "s2": 2.624,
+    "t": 4.36,
+    "n_clusters": 24890
+  },
+  "era_ge2012": {
+    "s2": 1.73,
+    "t": 2.38,
+    "n_clusters": 57896
+  },
+  "wealth_poorest": {
+    "s2": 10.754,
+    "t": 7.46,
+    "n_clusters": 28587
+  },
+  "wealth_middle": {
+    "s2": 8.823,
+    "t": 5.63,
+    "n_clusters": 26014
+  },
+  "wealth_richest": {
+    "s2": 0.49,
+    "t": 1.08,
+    "n_clusters": 28185
+  }
+}

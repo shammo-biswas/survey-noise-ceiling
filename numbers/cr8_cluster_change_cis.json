@@ -1,0 +1,27 @@
+{
+  "generated_by": "python -m src.camera_ready --items cr8",
+  "pairs": "delta_both_nn_time test split (13,086 pairs; Table 2 cluster-change row, Siamese SANE)",
+  "n_pairs": 13086,
+  "n_countries": 29,
+  "B": 3000,
+  "r2": 0.0036,
+  "lambda": 0.6776,
+  "lambda_disp": 0.2633,
+  "r2_corrected": 0.0053,
+  "r2_ci95_country": [
+    0.0001,
+    0.0106
+  ],
+  "lambda_ci95_country": [
+    0.61,
+    0.734
+  ],
+  "lambda_disp_ci95_country": [
+    0.1478,
+    0.351
+  ],
+  "r2_corrected_ci95_country": [
+    0.0001,
+    0.0161
+  ]
+}

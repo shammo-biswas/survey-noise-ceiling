@@ -859,7 +859,7 @@ def cr9() -> None:
     pairs5 = pd.read_parquet(OUT / "pairs_repeated.parquet")
     e4 = c1()
     om = load_json(MET / "uq_both_gls_lr0.0002_wd0.01_ema_fbn_omega2.json")
-    _write("cr9_corrections", {
+    _write("cr9_october_corrections", {
         "split_conformal": {
             "what_was_wrong": ("uq_metrics scored conformal intervals as mu +/- 1.645*q*sigma; the "
                                "split-conformal interval is mu +/- q*sigma (q = finite-sample 90% "
